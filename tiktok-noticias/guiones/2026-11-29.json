@@ -1,0 +1,86 @@
+{
+ "fecha": "2026-11-29",
+ "tipo": "diario",
+ "segments": [
+  {
+   "key": "intro",
+   "text": "¡Las noticias más importantes de las últimas veinticuatro horas, en un minuto! ¡Vamos!",
+   "title": "",
+   "costume": "anchor",
+   "serious": false,
+   "sfx": [
+    [
+     "minuto",
+     "ding",
+     0.35
+    ]
+   ]
+  },
+  {
+   "key": "diaurnas",
+   "text": "Hoy votamos. Más de treinta y ocho millones de españoles están llamados a las urnas en las elecciones generales, y uno coma seis millones votan por primera vez. Los colegios abren a las nueve, y Interior ofrecerá los resultados en directo en una web y una aplicación.",
+   "title": "HOY, ELECCIONES GENERALES",
+   "costume": "voter",
+   "serious": false,
+   "sfx": [
+    [
+     "votamos",
+     "ding",
+     0.3
+    ],
+    [
+     "millones",
+     "whoosh",
+     0.25
+    ]
+   ]
+  },
+  {
+   "key": "remolque",
+   "text": "El petrolero Med Emre, volcado frente a Ibiza con siete mil toneladas de gasóleo, avanza remolcado hacia Cartagena a solo dos nudos. El Gobierno de Murcia recurrirá ante el Tribunal Superior de Justicia de Madrid para frenar su llegada.",
+   "title": "EL MED EMRE, RUMBO A CARTAGENA",
+   "costume": "captain",
+   "serious": false,
+   "sfx": [
+    [
+     "remolcado",
+     "whoosh",
+     0.25
+    ],
+    [
+     "recurrirá",
+     "switch",
+     0.25
+    ]
+   ]
+  },
+  {
+   "key": "bloqueo",
+   "text": "Más tensión en Ormuz. Irán dice que otros dos petroleros han chocado con minas, sin verificación independiente, y su Armada amenaza con operaciones para romper el bloqueo naval de Estados Unidos.",
+   "title": "IRÁN AMENAZA EL BLOQUEO",
+   "costume": "navy",
+   "serious": true,
+   "sfx": [
+    [
+     "minas",
+     "impact",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "taiwan",
+   "text": "Y Taiwán dice sí a la energía nuclear: en un referéndum celebrado junto a sus elecciones locales, el sí supera los cinco millones de votos, el mínimo exigido, tras cerrar su último reactor el año pasado. ¡Sígueme para más!",
+   "title": "TAIWÁN VOTA SÍ A LO NUCLEAR",
+   "costume": "nuclear",
+   "serious": false,
+   "sfx": [
+    [
+     "sí",
+     "ding",
+     0.3
+    ]
+   ]
+  }
+ ]
+}
