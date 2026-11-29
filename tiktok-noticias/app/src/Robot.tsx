@@ -1,7 +1,7 @@
 import React from 'react';
 
 export type Expression = 'happy' | 'wink' | 'serious' | 'shock' | 'dizzy' | 'hearts' | 'stars';
-export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear';
+export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit';
 export type ArmPose = 'thumb' | 'down' | 'hold' | 'punch';
 
 export type RobotProps = {
@@ -924,8 +924,39 @@ export const Robot: React.FC<RobotProps> = (p) => {
           <text x={715} y={1076} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={30} fill="#ffffff">CARTERO</text>
         </g>
       )}
+      {costume === 'pundit' && (
+        <g clipPath="url(#rb-torsoClip)">
+          {/* traje oscuro de noche electoral, camisa blanca y corbata azul */}
+          <path d="M220 700 L860 700 L860 1200 L220 1200 Z" fill="#232838" stroke={OUT} strokeWidth={7} />
+          <path d="M300 760 Q 290 950 310 1200 M780 760 Q 790 950 770 1200" stroke="#30374c" strokeWidth={8} fill="none" />
+          <path d="M450 694 L540 940 L630 694 Z" fill="#ffffff" stroke={OUT} strokeWidth={6} />
+          <path d="M522 704 L558 704 L566 740 L552 760 L566 900 L540 940 L514 900 L528 760 L514 740 Z" fill="#1f6fe0" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M530 790 L552 812 M528 840 L556 866" stroke="#8fc1ff" strokeWidth={5} />
+          <path d="M350 694 L450 694 L540 940 L470 880 L410 920 L428 790 Z" fill="#1a1e2c" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M730 694 L630 694 L540 940 L610 880 L670 920 L652 790 Z" fill="#1a1e2c" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          {/* acreditación de prensa con cordón */}
+          <path d="M420 700 Q 380 860 380 960 M640 700 Q 600 820 400 960" stroke="#e3122b" strokeWidth={12} fill="none" />
+          <g transform="translate(380 1040) rotate(-6)">
+            <rect x={-70} y={-80} width={140} height={170} rx={12} fill="#ffffff" stroke={OUT} strokeWidth={6} />
+            <rect x={-70} y={-80} width={140} height={44} rx={12} fill="#e3122b" stroke={OUT} strokeWidth={6} />
+            <text x={0} y={-48} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={30} fill="#ffffff">PRENSA</text>
+            <rect x={-40} y={-24} width={80} height={56} rx={8} fill="#cfd6e4" stroke={OUT} strokeWidth={4} />
+            <circle cx={0} cy={-2} r={14} fill="#8a94aa" />
+            <text x={0} y={70} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={34} fill="#1e3c8f">29-N</text>
+          </g>
+          {/* tableta con gráfico de escaños en el bolsillo */}
+          <g transform="translate(700 1030) rotate(8)">
+            <rect x={-80} y={-90} width={160} height={120} rx={12} fill="#0a0f1f" stroke={OUT} strokeWidth={6} />
+            {[['#1f6fe0', 70], ['#e3122b', 58], ['#3fae49', 30], ['#9b59d0', 14]].map(([c, h], i) => (
+              <rect key={i} x={-60 + i * 32} y={10 - (h as number)} width={24} height={h as number} fill={c as string} />
+            ))}
+            <path d="M-66 -40 L70 -40" stroke="#ffe14d" strokeWidth={3} strokeDasharray="8 6" />
+          </g>
+          <rect x={610} y={1000} width={180} height={24} fill="#1a1e2c" stroke={OUT} strokeWidth={5} />
+        </g>
+      )}
       {/* pantalla del pecho */}
-      {!astronaut && costume !== 'vest' && costume !== 'firefighter' && costume !== 'conductor' && costume !== 'officer' && costume !== 'riot' && costume !== 'navy' && costume !== 'rescuer' && costume !== 'maritime' && costume !== 'parent' && costume !== 'ume' && costume !== 'postman' && costume !== 'voter' && costume !== 'captain' && costume !== 'nuclear' && (
+      {!astronaut && costume !== 'vest' && costume !== 'firefighter' && costume !== 'conductor' && costume !== 'officer' && costume !== 'riot' && costume !== 'navy' && costume !== 'rescuer' && costume !== 'maritime' && costume !== 'parent' && costume !== 'ume' && costume !== 'postman' && costume !== 'voter' && costume !== 'captain' && costume !== 'nuclear' && costume !== 'pundit' && (
         <g>
           <rect x={462} y={800} width={156} height={92} rx={22} fill="#060a18" stroke={OUT} strokeWidth={6} />
           <rect x={470} y={808} width={140} height={76} rx={16} fill="none" stroke="#2fd8ff" strokeOpacity={0.5} strokeWidth={2} />
@@ -1191,6 +1222,26 @@ export const Robot: React.FC<RobotProps> = (p) => {
             <path d="M-40 -36 L40 -36 L40 6 Q 40 36 0 48 Q -40 36 -40 6 Z" fill="#c4001f" stroke={OUT} strokeWidth={5} />
             <path d="M-40 -8 L40 -8 L40 8 L-40 8 Z" fill="#ffd21f" />
             <text x={0} y={14} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={28} fill="#14151c">UME</text>
+          </g>
+        </g>
+      )}
+      {costume === 'pundit' && (
+        <g>
+          {/* cascos de estudio con diadema y micro de directo */}
+          <path d="M270 420 Q 250 120 540 110 Q 830 120 810 420" fill="none" stroke={OUT} strokeWidth={44} strokeLinecap="round" />
+          <path d="M270 420 Q 250 120 540 110 Q 830 120 810 420" fill="none" stroke="#2c3348" strokeWidth={30} strokeLinecap="round" />
+          <path d="M330 220 Q 420 140 540 132" fill="none" stroke="#5a6688" strokeWidth={8} strokeLinecap="round" />
+          {[283, 797].map((cx) => (
+            <g key={cx}>
+              <ellipse cx={cx} cy={442} rx={62} ry={96} fill="#1a1f2e" stroke={OUT} strokeWidth={8} />
+              <ellipse cx={cx} cy={442} rx={40} ry={70} fill="#2c3348" stroke={OUT} strokeWidth={4} />
+              <circle cx={cx} cy={442} r={14} fill="#e3122b" filter="url(#rb-neon)" />
+            </g>
+          ))}
+          <g transform="translate(470 120)">
+            <rect x={-60} y={-26} width={120} height={44} rx={10} fill="#e3122b" stroke={OUT} strokeWidth={5} />
+            <circle cx={-36} cy={-4} r={8} fill="#ffffff" opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 0.25))} />
+            <text x={10} y={8} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={28} fill="#ffffff">EN VIVO</text>
           </g>
         </g>
       )}

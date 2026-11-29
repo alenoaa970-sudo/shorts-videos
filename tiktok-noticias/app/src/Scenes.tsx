@@ -6092,3 +6092,419 @@ export const TaiwanScene: React.FC<P> = ({ f, T, seg }) => {
     </svg>
   );
 };
+
+/* ===================== SEMANAL 29-11: ESCRUTINIO DEL 29-N ===================== */
+// datos del escrutinio (se actualizan antes de renderizar)
+export const ESC = { pct: '20', pp: 130, psoe: 114, vox: 46, fa: 14 };
+const HEMI = (() => {
+  const rows = 9, r0 = 150, r1 = 360, total = 350;
+  const radii = Array.from({ length: rows }, (_, i) => r0 + (i * (r1 - r0)) / (rows - 1));
+  const sum = radii.reduce((a, b) => a + b, 0);
+  const counts = radii.map((r) => Math.round((r / sum) * total));
+  counts[rows - 1] += total - counts.reduce((a, b) => a + b, 0);
+  const pts: { x: number; y: number; a: number }[] = [];
+  radii.forEach((r, i) => {
+    const n = counts[i];
+    for (let k = 0; k < n; k++) {
+      const a = Math.PI - (k / (n - 1)) * Math.PI;
+      pts.push({ x: Math.cos(a) * r, y: -Math.sin(a) * r, a });
+    }
+  });
+  return pts.sort((p, q) => q.a - p.a);
+})();
+export const EscrutinioScene: React.FC<P> = ({ f, T, seg }) => {
+  const voT = wordAt(seg, 'voto'), paT = wordAt(seg, 'participacion'), seT = wordAt(seg, 'sesenta'), esT = wordAt(seg, 'recuento');
+  const ppT = wordAt(seg, 'pp'), gaT = wordAt(seg, 'gana'), vxT = wordAt(seg, 'vox'), abT = wordAt(seg, 'absoluta');
+  const psT = ppT;
+  const otros = 350 - ESC.pp - ESC.psoe - ESC.vox - ESC.fa;
+  // izquierda → derecha: Frente Amplio, PSOE, otros, PP, Vox
+  const blocks: [string, number][] = [['#c2378f', ESC.fa], ['#e3122b', ESC.psoe], ['#8a93a8', otros], ['#1f6fe0', ESC.pp], ['#3fae49', ESC.vox]];
+  const colorOf: string[] = [];
+  blocks.forEach(([c, n]) => { for (let i = 0; i < n; i++) colorOf.push(c); });
+  const fill = lerp(f, [esT - 4, vxT + 10], [0, 350], null);
+  const right = lerp(f, [abT - 6, abT + 6], [0, 1], null);
+  const part = lerp(f, [seT - 2, seT + 26], [0, 68]);
+  const idxRight = 350 - ESC.pp - ESC.vox;
+  const sweep = lerp(f, [0, 60], [0, 1]);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="es-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#050a24" /><stop offset="0.5" stopColor="#0d1d55" /><stop offset="1" stopColor="#030512" />
+        </linearGradient>
+        <radialGradient id="es-spot"><stop offset="0" stopColor="#7fb4ff" stopOpacity="0.5" /><stop offset="1" stopColor="#7fb4ff" stopOpacity="0" /></radialGradient>
+        <filter id="es-glow"><feGaussianBlur stdDeviation="6" /></filter>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#es-bg)" />
+      {/* focos de plató que barren */}
+      {[0, 1, 2].map((i) => {
+        const a = -20 + i * 20 + Math.sin(T * 0.03 + i * 2) * 14;
+        return <path key={i} d="M0 0 L-120 1100 L120 1100 Z" fill="url(#es-spot)" opacity={0.35 * sweep} transform={`translate(${200 + i * 340} 0) rotate(${a})`} />;
+      })}
+      {/* suelo de plató con rejilla */}
+      <g opacity={0.25}>
+        {Array.from({ length: 12 }).map((_, i) => <path key={i} d={`M${-400 + i * 170} 1920 L${540 + (i - 5.5) * 30} 960`} stroke="#4d7dff" strokeWidth={2} />)}
+        {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M0 ${980 + i * i * 28} L1080 ${980 + i * i * 28}`} stroke="#4d7dff" strokeWidth={2} />)}
+      </g>
+      <Particles T={T} n={36} color="#9cc2ff" seed={2911} speed={0.25} size={3} op={0.45} />
+      {/* marcador de escrutinio */}
+      <g transform={`translate(540 925) scale(${pop(f, esT - 6, 11) * 0.85})`}>
+        <rect x={-250} y={-36} width={500} height={72} rx={36} fill="#0a0f1f" stroke="#ffe14d" strokeWidth={5} />
+        <circle cx={-210} cy={0} r={11} fill="#ff3b4e" opacity={0.5 + 0.5 * Math.abs(Math.sin(T * 0.2))} />
+        <text x={20} y={14} textAnchor="middle" fontFamily={HEAD} fontSize={40} fill="#ffe14d" letterSpacing={2}>RECUENTO EN MARCHA</text>
+      </g>
+      {/* hemiciclo del Congreso */}
+      <g transform={`translate(540 950) scale(${0.6 + 0.26 * pop(f, voT - 4, 14)})`} opacity={pop(f, voT - 4, 14)}>
+        <path d="M-380 0 A 380 380 0 0 1 380 0" fill="none" stroke="#24356e" strokeWidth={8} />
+        {HEMI.map((p, i) => {
+          const on = i < fill;
+          const c = on ? colorOf[i] : '#1b2550';
+          const isRight = i >= idxRight;
+          const dim = right > 0 && !isRight ? 1 - right * 0.55 : 1;
+          const pr = on ? Math.min(1, (fill - i) / 6) : 1;
+          return <circle key={i} cx={p.x} cy={p.y} r={(on ? 8.5 : 6) * (0.6 + 0.4 * pr)} fill={c} opacity={dim} stroke={OUT} strokeWidth={1.5} />;
+        })}
+        {/* línea de mayoría 176 */}
+        <g opacity={right}>
+          <path d="M0 10 L0 -385" stroke="#ffe14d" strokeWidth={6} strokeDasharray="14 10" />
+          <path d={`M0 -385 A 385 385 0 0 1 385 0`} fill="none" stroke="#ffe14d" strokeWidth={10} filter="url(#es-glow)" opacity={0.8} />
+        </g>
+        <text x={0} y={-110} textAnchor="middle" fontFamily={HEAD} fontSize={44} fill="#ffffff" opacity={pop(f, voT, 10) * (1 - right)}>CONGRESO · 350</text>
+        <g transform={`translate(0 -150) scale(${pop(f, abT - 2, 9)})`}>
+          <rect x={-150} y={-52} width={300} height={104} rx={20} fill="#ffe14d" stroke={OUT} strokeWidth={6} />
+          <text x={0} y={-8} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill={OUT}>MAYORÍA ABSOLUTA</text>
+          <text x={0} y={38} textAnchor="middle" fontFamily={HEAD} fontSize={44} fill={OUT}>176</text>
+        </g>
+      </g>
+      {/* tarjetas: participación, ganador y mayoría */}
+      <g transform={`translate(230 545) scale(${pop(f, paT - 3, 10) * 0.95})`}>
+        <rect x={-130} y={-62} width={260} height={124} rx={22} fill="#0a0f1f" stroke="#ffe14d" strokeWidth={6} />
+        <text x={0} y={-24} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffe14d">PARTICIPACIÓN 18 H</text>
+        <text x={0} y={42} textAnchor="middle" fontFamily={HEAD} fontSize={60} fill="#ffffff">{`+${Math.round(part)}%`}</text>
+      </g>
+      <g transform={`translate(540 545) scale(${pop(f, gaT - 3, 10) * 1.05})`}>
+        <rect x={-130} y={-62} width={260} height={124} rx={22} fill="#0a0f1f" stroke="#1f6fe0" strokeWidth={7} />
+        <rect x={-130} y={-62} width={260} height={40} rx={20} fill="#1f6fe0" />
+        <text x={0} y={-32} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#ffffff">GANA</text>
+        <text x={0} y={44} textAnchor="middle" fontFamily={HEAD} fontSize={66} fill="#ffffff">PP</text>
+        <rect x={-136} y={-68} width={272} height={136} rx={28} fill="none" stroke="#ffe14d" strokeWidth={5} opacity={0.5 + 0.5 * Math.abs(Math.sin(T * 0.15))} />
+      </g>
+      <g transform={`translate(850 545) scale(${pop(f, vxT - 3, 10) * 0.95})`}>
+        <rect x={-130} y={-62} width={260} height={124} rx={22} fill="#0a0f1f" stroke="#3fae49" strokeWidth={6} />
+        <text x={0} y={-22} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#ffffff">PP + VOX</text>
+        <text x={0} y={40} textAnchor="middle" fontFamily={HEAD} fontSize={42} fill="#3fae49">{f >= abT ? 'MÁS DE 176' : '...'}</text>
+      </g>
+    </svg>
+  );
+};
+
+/* ===================== SEMANAL 29-11: UNA SEMANA DE TENSIÓN EN ORMUZ ===================== */
+export const OrmuzSemanaScene: React.FC<P> = ({ f, T, seg }) => {
+  const orT = wordAt(seg, 'ormuz'), irT = wordAt(seg, 'iran'), peT = wordAt(seg, 'petroleros'), miT = wordAt(seg, 'minas');
+  const siT = wordAt(seg, 'sin'), amT = wordAt(seg, 'amenaza'), blT = wordAt(seg, 'bloqueo'), brT = wordAt(seg, 'brent'), noT = wordAt(seg, 'noventa');
+  const days = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
+  const hit = [false, true, true, false, false, false, true];
+  const cal = lerp(f, [orT - 4, miT + 10], [0, 7], null);
+  const ph2 = lerp(f, [brT - 8, brT + 2], [0, 1], null);
+  const price = lerp(f, [brT, noT + 30], [86, 93.4]);
+  const series = [86.2, 88.1, 90.4, 91.9, 92.6, 93.4];
+  const chartP = lerp(f, [brT, noT + 30], [0, 1]);
+  const cx0 = 170, cw = 740, cy0 = 590, chh = 260, mn = 85, mx = 95;
+  const pt = (i: number, v: number) => [cx0 + (i / (series.length - 1)) * cw, cy0 + chh - ((v - mn) / (mx - mn)) * chh];
+  const nShown = chartP * (series.length - 1);
+  let d = '';
+  for (let i = 0; i <= Math.floor(nShown); i++) { const [x, y] = pt(i, series[i]); d += `${i ? ' L' : 'M'}${x} ${y}`; }
+  const k = Math.floor(nShown);
+  if (k < series.length - 1) { const a = pt(k, series[k]), b = pt(k + 1, series[k + 1]), fr = nShown - k; d += ` L${a[0] + (b[0] - a[0]) * fr} ${a[1] + (b[1] - a[1]) * fr}`; }
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="os-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#14050a" /><stop offset="0.42" stopColor="#3a1016" /><stop offset="0.48" stopColor="#0c2236" /><stop offset="1" stopColor="#02060c" />
+        </linearGradient>
+        <radialGradient id="os-boom"><stop offset="0" stopColor="#fff2b0" /><stop offset="0.4" stopColor="#ff8a1f" /><stop offset="1" stopColor="#ff3b1f" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#os-bg)" />
+      <Particles T={T} n={34} color="#ff9a6a" seed={4411} speed={0.06} size={2} op={0.35} />
+      {/* olas */}
+      {Array.from({ length: 9 }).map((_, i) => {
+        const y = 830 + i * 26;
+        let dd = `M-20 ${y}`;
+        for (let x = -20; x <= 1100; x += 40) dd += ` L${x} ${y + Math.sin(x * 0.014 + T * 0.07 + i) * (3 + i * 0.7)}`;
+        return <path key={i} d={dd} fill="none" stroke="#ff8a5a" strokeOpacity={0.08 + i * 0.012} strokeWidth={3} />;
+      })}
+      {/* fase 1: el calendario de la semana con los petroleros */}
+      <g opacity={1 - ph2 * 0.9}>
+        <g transform={`translate(0 ${(1 - pop(f, orT - 6, 12)) * -60})`} opacity={pop(f, orT - 6, 12)}>
+          {days.map((dname, i) => {
+            const on = cal > i;
+            const x = 105 + i * 145;
+            return (
+              <g key={dname} transform={`translate(${x} 520)`}>
+                <rect x={-60} y={-44} width={120} height={88} rx={14} fill={on && hit[i] ? '#e3122b' : on ? '#2a3248' : '#141a2a'} stroke={OUT} strokeWidth={5} />
+                <text x={0} y={-8} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#ffffff">{dname}</text>
+                <text x={0} y={30} textAnchor="middle" fontFamily={BODY} fontWeight={900} fontSize={22} fill={hit[i] && on ? '#ffe14d' : '#8a93a8'}>{hit[i] && on ? '¡MINAS!' : `${23 + i}`}</text>
+              </g>
+            );
+          })}
+        </g>
+        <g transform="translate(940 640)" opacity={pop(f, irT - 2, 10)}><IranFlag x={-60} y={-36} w={120} h={72} /></g>
+        <text x={940} y={710} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#e9dcb8" opacity={pop(f, irT, 10)}>IRÁN</text>
+        {[[230, 820, 0.85, 0], [560, 760, 0.7, 4], [850, 840, 0.75, 8]].map(([x, y, s, dl], i) => {
+          const burn = lerp(f, [miT + dl, miT + dl + 12], [0, 1]);
+          return (
+            <g key={i}>
+              <Tanker x={x} y={y + Math.sin(T * 0.08 + i) * 4} s={s * pop(f, peT - 4 + dl, 12)} burn={burn} T={T + i * 9} flip={i === 1} />
+              <Mine x={x + 60} y={y + 56} s={0.7 * pop(f, peT + dl, 12) * (1 - burn)} T={T} />
+              <circle cx={x + 40} cy={y + 20} r={140 * burn} fill="url(#os-boom)" opacity={1 - burn * 0.75} />
+            </g>
+          );
+        })}
+        <Stamp x={540} y={940} text="SIN VERIFICAR" s={pop(f, siT - 2, 9)} color="#ffb020" size={40} rot={-4} />
+        <g opacity={pop(f, amT - 2, 10)}>
+          <path d="M60 680 L1020 680" stroke="#7fd6ff" strokeWidth={5} strokeDasharray="22 14" opacity={0.7} />
+          <g transform="translate(120 655)"><USFlag x={-40} y={-24} w={70} h={42} /></g>
+          <text x={540} y={668} textAnchor="middle" fontFamily={HEAD} fontSize={28} fill="#7fd6ff" stroke={OUT} strokeWidth={5} paintOrder="stroke" opacity={pop(f, blT - 2, 10)}>BLOQUEO NAVAL DE EE. UU.</text>
+        </g>
+      </g>
+      {/* fase 2: el Brent sube */}
+      <g opacity={ph2}>
+        <rect x={110} y={560} width={860} height={330} rx={24} fill="#0a0f1f" stroke="#ffb020" strokeWidth={5} opacity={0.92} />
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M${cx0} ${cy0 + 40 + i * 70} L${cx0 + cw} ${cy0 + 40 + i * 70}`} stroke="#ffffff" strokeOpacity={0.1} strokeWidth={2} />)}
+        <path d={d} fill="none" stroke="#ffb020" strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
+        <g transform="translate(300 620)"><Barrel x={0} y={0} s={0.55} /></g>
+        <text x={420} y={636} fontFamily={HEAD} fontSize={42} fill="#ffffff">BRENT</text>
+        <text x={930} y={640} textAnchor="end" fontFamily={HEAD} fontSize={72} fill="#ffb020">{`${price.toFixed(1).replace('.', ',')} $`}</text>
+        <Pill x={540} y={945} text="▲ MÁS DE 93 $ EL BARRIL" s={pop(f, noT, 10)} bg="#ffb020" color={OUT} size={40} />
+      </g>
+    </svg>
+  );
+};
+
+/* ===================== SEMANAL 29-11: TRUMP Y LOS ARANCELES ===================== */
+const Container: React.FC<{ x: number; y: number; w: number; c: string; label: string; s: number; shake?: number }> = ({ x, y, w, c, label, s, shake = 0 }) => (
+  <g transform={`translate(${x + shake} ${y}) scale(${s})`} opacity={Math.min(1, s * 1.4)}>
+    <rect x={-w / 2} y={-46} width={w} height={92} rx={6} fill={c} stroke={OUT} strokeWidth={5} />
+    {Array.from({ length: Math.floor(w / 26) }).map((_, i) => <path key={i} d={`M${-w / 2 + 14 + i * 26} -38 L${-w / 2 + 14 + i * 26} 38`} stroke={OUT} strokeOpacity={0.3} strokeWidth={4} />)}
+    <rect x={-w / 2 + 16} y={-20} width={w - 32} height={40} rx={6} fill="rgba(5,8,15,0.65)" />
+    <text x={0} y={12} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#ffffff" letterSpacing={2}>{label}</text>
+  </g>
+);
+export const ArancelSemanaScene: React.FC<P> = ({ f, T, seg }) => {
+  const trT = wordAt(seg, 'trump'), arT = wordAt(seg, 'aranceles'), chT = wordAt(seg, 'china'), unT = wordAt(seg, 'union');
+  const doT = wordAt(seg, 'doce'), ibT = wordAt(seg, 'ibex'), caT = wordAt(seg, 'cae'), naT = wordAt(seg, 'nasdaq'), cuT = wordAt(seg, 'cuatro');
+  const maT = wordAt(seg, 'maletin'), tiT = wordAt(seg, 'tiembla');
+  const ph2 = lerp(f, [ibT - 8, ibT + 2], [0, 1], null);
+  const crane = lerp(f, [trT, arT + 20], [0, 1]);
+  const shk = (t0: number) => (f > t0 && f < t0 + 12 ? Math.sin((f - t0) * 2.4) * 8 : 0);
+  const tremble = f >= tiT - 4 ? Math.sin(f * 2.2) * 5 : 0;
+  const ib = lerp(f, [caT, caT + 30], [0, -2]), nq = lerp(f, [cuT - 6, cuT + 24], [0, -4]);
+  const bar = (v: number, x: number, label: string, s: number, c: string) => (
+    <g transform={`translate(${x} 640) scale(${s})`} opacity={Math.min(1, s * 1.4)}>
+      <rect x={-150} y={-90} width={300} height={290} rx={22} fill="#0a0f1f" stroke={c} strokeWidth={6} />
+      <text x={0} y={-44} textAnchor="middle" fontFamily={HEAD} fontSize={44} fill="#ffffff">{label}</text>
+      <rect x={-60} y={0} width={120} height={-v * 42} fill={c} stroke={OUT} strokeWidth={4} />
+      <path d="M-100 0 L100 0" stroke="#ffffff" strokeWidth={4} />
+      <text x={0} y={180} textAnchor="middle" fontFamily={HEAD} fontSize={52} fill={c}>{`▼ ${Math.abs(v).toFixed(v > -1 ? 1 : 0).replace('.', ',')}%`}</text>
+    </g>
+  );
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="as-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ff9a5a" /><stop offset="0.35" stopColor="#ffcf8a" /><stop offset="0.36" stopColor="#3f4a5e" /><stop offset="1" stopColor="#151a26" />
+        </linearGradient>
+        <linearGradient id="as-bg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#14060a" /><stop offset="0.5" stopColor="#3a0f1c" /><stop offset="1" stopColor="#07030a" />
+        </linearGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#as-bg)" />
+      {/* fase 1: el puerto y los contenedores */}
+      <g opacity={1 - ph2}>
+        {/* grúa portuaria */}
+        <g opacity={0.95}>
+          <path d="M120 960 L170 520 L210 520 L250 960" fill="none" stroke="#e3122b" strokeWidth={14} />
+          <path d="M140 520 L1000 520" stroke="#e3122b" strokeWidth={18} />
+          <path d="M170 600 L230 520 M200 700 L240 600" stroke="#e3122b" strokeWidth={8} />
+          {(() => { const cx = lerp(crane, [0, 1], [900, 540]); return (
+            <g>
+              <rect x={cx - 30} y={506} width={60} height={30} fill="#2a2f40" stroke={OUT} strokeWidth={4} />
+              <path d={`M${cx} 536 L${cx} 590`} stroke={OUT} strokeWidth={4} />
+              <Container x={cx} y={636} w={300} c="#1f6fe0" label="ARANCELES" s={pop(f, trT - 4, 12)} shake={tremble} />
+            </g>
+          ); })()}
+        </g>
+        <g transform="translate(860 600)" opacity={pop(f, trT - 2, 10)}><USFlag x={-70} y={-42} w={140} h={84} /></g>
+        <Container x={240} y={830} w={260} c="#d62b1e" label="CHINA" s={pop(f, chT - 2, 10)} shake={shk(chT) + tremble} />
+        <Container x={540} y={830} w={260} c="#1a3fa0" label="UNIÓN EUROPEA" s={pop(f, unT - 2, 10)} shake={shk(unT) + tremble} />
+        <Container x={840} y={830} w={260} c="#2f8a4a" label="+12 PAÍSES" s={pop(f, doT - 2, 10)} shake={shk(doT) + tremble} />
+        <g transform="translate(190 760)"><ChinaFlag x={0} y={0} w={60} h={40} /></g>
+        <g transform="translate(490 760)" opacity={pop(f, unT, 10)}><EUFlag x={0} y={0} w={60} h={40} /></g>
+        <Stamp x={240} y={900} text="TASA" s={pop(f, chT + 6, 8)} color="#ffc400" size={34} rot={-10} />
+        <Stamp x={540} y={900} text="TASA" s={pop(f, unT + 6, 8)} color="#ffc400" size={34} rot={6} />
+        <Stamp x={840} y={900} text="TASA" s={pop(f, doT + 6, 8)} color="#ffc400" size={34} rot={-6} />
+      </g>
+      {/* fase 2: las bolsas caen */}
+      <g opacity={ph2}>
+        <rect width={1080} height={1920} fill="url(#as-bg2)" />
+        <g opacity={0.22}>
+          {[0, 1, 2].map((r) => (
+            <text key={r} x={-((T * (2 + r)) % 600)} y={500 + r * 230} fontFamily={HEAD} fontSize={36} fill={r === 1 ? '#ff4d6a' : '#ffffff'} letterSpacing={4}>
+              {'IBEX ▼ 2%   NASDAQ ▼ 4%   BANCA ▼ 4,19%   18.635 PTS   '.repeat(4)}
+            </text>
+          ))}
+        </g>
+        {bar(ib, 330, 'IBEX 35', pop(f, ibT - 3, 10), '#ff3b4e')}
+        {bar(nq, 750, 'NASDAQ', pop(f, naT - 3, 10), '#ff7a2f')}
+        <Pill x={330} y={505} text="EN UN DÍA" s={pop(f, caT + 6, 10)} bg="#ffffff" color={OUT} size={30} />
+        <g transform={`translate(${540 + tremble * 2} 940) scale(${pop(f, maT - 2, 10)})`}>
+          <rect x={-90} y={-50} width={180} height={110} rx={14} fill="#6b3e1f" stroke={OUT} strokeWidth={6} />
+          <path d="M-36 -50 L-36 -76 L36 -76 L36 -50" fill="none" stroke={OUT} strokeWidth={8} />
+          <rect x={-14} y={-10} width={28} height={20} fill="#ffcc1f" stroke={OUT} strokeWidth={3} />
+          {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 110} -20 l${sd * 20} -10 M${sd * 112} 10 l${sd * 22} 0`} stroke="#ffffff" strokeWidth={5} opacity={f >= tiT ? 1 : 0} />)}
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+/* ===================== SEMANAL 29-11: EL PETROLERO MED EMRE ===================== */
+export const MedEmreSemanaScene: React.FC<P> = ({ f, T, seg }) => {
+  const ibT = wordAt(seg, 'ibiza'), vuT = wordAt(seg, 'vuelca'), meT = wordAt(seg, 'med'), siT = wordAt(seg, 'siete');
+  const muT = wordAt(seg, 'muere'), diT = wordAt(seg, 'diecisiete'), reT = wordAt(seg, 'remolcan'), caT = wordAt(seg, 'cartagena');
+  const mrT = wordAt(seg, 'murcia'), trT = wordAt(seg, 'tribunales'), frT = wordAt(seg, 'frenarlo');
+  const ph2 = lerp(f, [reT - 8, reT + 2], [0, 1], null);
+  const roll = lerp(f, [vuT - 2, vuT + 22], [0, 1]);
+  const tank = lerp(f, [siT - 2, siT + 24], [0, 7000]);
+  const prog = lerp(f, [reT, frT + 40], [0, 0.75], null);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="ms-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a3a5e" /><stop offset="0.38" stopColor="#c78a6a" /><stop offset="0.42" stopColor="#173e60" /><stop offset="1" stopColor="#041424" />
+        </linearGradient>
+        <radialGradient id="ms-oil"><stop offset="0" stopColor="#1a1426" stopOpacity="0.85" /><stop offset="0.6" stopColor="#5a3a7a" stopOpacity="0.35" /><stop offset="1" stopColor="#2a1f3a" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#ms-bg)" />
+      {/* silueta de Ibiza al fondo */}
+      <path d="M640 760 Q 700 700 780 712 Q 860 690 940 730 L1000 760 Z" fill="#3a3550" opacity={pop(f, ibT - 4, 14) * 0.9} />
+      <text x={830} y={700} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#ffe2c8" opacity={pop(f, ibT, 12) * (1 - ph2)}>IBIZA · 25 MILLAS</text>
+      {Array.from({ length: 10 }).map((_, i) => {
+        const y = 790 + i * 24;
+        let d = `M-20 ${y}`;
+        for (let x = -20; x <= 1100; x += 40) d += ` L${x} ${y + Math.sin(x * 0.015 + T * 0.08 + i) * (4 + i * 0.8)}`;
+        return <path key={i} d={d} fill="none" stroke="#ffffff" strokeOpacity={0.1 + i * 0.015} strokeWidth={3} />;
+      })}
+      {/* fase 1: el vuelco */}
+      <g opacity={1 - ph2 * 0.85}>
+        <ellipse cx={420} cy={850} rx={330 * roll} ry={50 * roll} fill="url(#ms-oil)" />
+        <g transform={`translate(420 ${830 + Math.sin(T * 0.08) * 4}) rotate(${roll * 165}) scale(${1.25 * pop(f, meT - 6, 12)})`}>
+          <Tanker x={0} y={-20} s={1} burn={0} T={T} />
+        </g>
+        <g transform="translate(110 540)" opacity={pop(f, meT, 10)}><MaltaFlag x={0} y={0} w={90} h={60} /><text x={110} y={42} fontFamily={HEAD} fontSize={30} fill="#ffffff" stroke={OUT} strokeWidth={5} paintOrder="stroke">BANDERA DE MALTA</text></g>
+        <Pill x={330} y={940} text={`${fmtThousands(tank)} T DE GASÓLEO`} s={pop(f, siT - 3, 10)} bg="#ffb020" color={OUT} size={36} />
+        {/* tripulación: 17, uno fallecido */}
+        <g transform="translate(780 560)" opacity={pop(f, muT - 4, 12)}>
+          <rect x={-200} y={-50} width={400} height={150} rx={20} fill="rgba(5,8,15,0.8)" stroke="#ffffff" strokeWidth={4} />
+          {Array.from({ length: 17 }).map((_, i) => {
+            const cx = -170 + (i % 9) * 42, cy = -12 + Math.floor(i / 9) * 56;
+            const lost = i === 16;
+            return (
+              <g key={i} opacity={pop(f, diT - 4 + i * 0.6, 12)}>
+                <circle cx={cx} cy={cy} r={11} fill={lost ? '#5a6070' : '#ffffff'} />
+                <path d={`M${cx - 14} ${cy + 34} Q ${cx} ${cy + 6} ${cx + 14} ${cy + 34} Z`} fill={lost ? '#5a6070' : '#ff8a1f'} />
+              </g>
+            );
+          })}
+          <text x={110} y={86} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffffff" opacity={pop(f, diT, 10)}>17 TRIPULANTES · 1 MUERTO</text>
+        </g>
+      </g>
+      {/* fase 2: remolque a Cartagena y recurso de Murcia */}
+      <g opacity={ph2}>
+        <g transform="translate(540 650)">
+          <rect x={-420} y={-150} width={840} height={300} rx={24} fill="#0b1830" stroke="#7fd6ff" strokeWidth={4} opacity={0.95} />
+          <path d="M-420 -150 L-250 -150 Q -200 -80 -230 -20 Q -260 40 -300 80 Q -350 130 -420 140 Z" fill="#e9dcb8" stroke={OUT} strokeWidth={4} />
+          <circle cx={-290} cy={70} r={12} fill="#ffcc1f" stroke={OUT} strokeWidth={3} />
+          <text x={-250} y={124} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#ffcc1f" opacity={pop(f, caT - 3, 10)}>CARTAGENA</text>
+          <text x={-330} y={-100} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#5a4a2a" opacity={pop(f, mrT - 3, 10)}>MURCIA</text>
+          <path d="M250 -60 Q 290 -90 330 -60 Q 340 -24 296 -16 Q 250 -24 250 -60 Z" fill="#e9dcb8" stroke={OUT} strokeWidth={4} />
+          <text x={292} y={20} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffffff">IBIZA</text>
+          <path d="M240 -40 Q 0 -10 -280 66" fill="none" stroke="#ffffff" strokeWidth={4} strokeDasharray="10 9" />
+          {(() => {
+            const t = prog;
+            const px = (1 - t) * (1 - t) * 240 + 2 * (1 - t) * t * 0 + t * t * -280;
+            const py = (1 - t) * (1 - t) * -40 + 2 * (1 - t) * t * -10 + t * t * 66;
+            return (
+              <g>
+                <CapsizedHull x={px + 40} y={py - 6} s={0.38} T={T} />
+                <path d={`M${px + 4} ${py - 8} L${px - 30} ${py - 6}`} stroke="#ffcc1f" strokeWidth={3} />
+                <Salvamar x={px - 58} y={py - 8} s={0.3} T={T} />
+              </g>
+            );
+          })()}
+        </g>
+        <g transform={`translate(800 880) scale(${pop(f, trT - 3, 10)})`}>
+          <rect x={-150} y={-46} width={300} height={92} rx={16} fill="#ffffff" stroke={OUT} strokeWidth={5} />
+          <text x={0} y={-6} textAnchor="middle" fontFamily={HEAD} fontSize={34} fill={OUT}>RECURSO</text>
+          <text x={0} y={30} textAnchor="middle" fontFamily={BODY} fontWeight={900} fontSize={20} fill="#5a6488">TSJ DE MADRID</text>
+        </g>
+        <Stamp x={300} y={900} text="MURCIA: NO" s={pop(f, frT - 4, 9)} color="#c4001f" size={42} />
+      </g>
+    </svg>
+  );
+};
+
+/* ===================== SEMANAL 29-11: TRAGEDIA DEL CAYUCO EN EL HIERRO ===================== */
+export const CayucoSemanaScene: React.FC<P> = ({ f, T, seg }) => {
+  const trT = wordAt(seg, 'tragedia'), hiT = wordAt(seg, 'hierro'), diT = wordAt(seg, 'diez'), muT = wordAt(seg, 'mueren');
+  const caT = wordAt(seg, 'cayuco'), ocT = wordAt(seg, 'ochenta'), suT = wordAt(seg, 'supervivientes'), reT = wordAt(seg, 'restinga');
+  const dead = lerp(f, [diT - 2, diT + 18], [0, 10]);
+  const surv = lerp(f, [ocT - 2, ocT + 26], [0, 84]);
+  const arrive = lerp(f, [caT - 4, reT + 30], [0, 1]);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="cs-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#020611" /><stop offset="0.45" stopColor="#0a1a34" /><stop offset="0.47" stopColor="#06182c" /><stop offset="1" stopColor="#01050c" />
+        </linearGradient>
+        <radialGradient id="cs-moon"><stop offset="0" stopColor="#f4f1e0" /><stop offset="0.25" stopColor="#f4f1e0" stopOpacity="0.4" /><stop offset="1" stopColor="#f4f1e0" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#cs-bg)" />
+      {Array.from({ length: 50 }).map((_, i) => <circle key={i} cx={rnd(i + 51) * 1080} cy={470 + rnd(i * 7 + 3) * 300} r={1 + rnd(i) * 2} fill="#ffffff" opacity={0.25 + 0.5 * Math.abs(Math.sin(T * 0.04 + i))} />)}
+      <circle cx={960} cy={700} r={110} fill="url(#cs-moon)" opacity={pop(f, trT - 6, 20)} />
+      <circle cx={960} cy={700} r={30} fill="#f4f1e0" opacity={0.9 * pop(f, trT - 6, 20)} />
+      {/* reflejo de la luna */}
+      {Array.from({ length: 8 }).map((_, i) => <rect key={i} x={930 - i * 6 + Math.sin(T * 0.1 + i) * 10} y={830 + i * 22} width={60 + i * 12} height={4} fill="#f4f1e0" opacity={0.25 - i * 0.025} />)}
+      {/* isla de El Hierro y La Restinga */}
+      <g opacity={pop(f, hiT - 4, 14)}>
+        <path d="M60 812 Q 140 690 260 700 Q 360 680 420 760 L470 812 Z" fill="#141c2c" stroke="#2a3a58" strokeWidth={4} />
+        <text x={250} y={760} textAnchor="middle" fontFamily={HEAD} fontSize={36} fill="#c9d4ea">EL HIERRO</text>
+        <circle cx={420} cy={800} r={10} fill="#ffcc1f" opacity={0.6 + 0.4 * Math.sin(T * 0.3)} />
+        <text x={430} y={850} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffcc1f" opacity={pop(f, reT - 3, 10)}>LA RESTINGA</text>
+      </g>
+      {Array.from({ length: 9 }).map((_, i) => {
+        const y = 830 + i * 24;
+        let d = `M-20 ${y}`;
+        for (let x = -20; x <= 1100; x += 40) d += ` L${x} ${y + Math.sin(x * 0.015 + T * 0.06 + i) * (3 + i * 0.6)}`;
+        return <path key={i} d={d} fill="none" stroke="#7fa8d8" strokeOpacity={0.06 + i * 0.012} strokeWidth={3} />;
+      })}
+      {/* cayuco escoltado por Salvamento Marítimo */}
+      <g opacity={pop(f, caT - 4, 12)}>
+        <Cayuco x={lerp(arrive, [0, 1], [900, 600])} y={880 + Math.sin(T * 0.1) * 4} s={2.2} r={Math.sin(T * 0.07) * 2} />
+        <Salvamar x={lerp(arrive, [0, 1], [1040, 760])} y={860 + Math.sin(T * 0.12 + 1) * 4} s={0.8} T={T} />
+      </g>
+      {/* cifras, en tono sobrio */}
+      <g transform={`translate(290 560) scale(${pop(f, diT - 3, 12)})`}>
+        <rect x={-190} y={-70} width={380} height={140} rx={20} fill="rgba(5,8,15,0.85)" stroke="#c9d4ea" strokeWidth={4} />
+        <text x={-80} y={34} textAnchor="middle" fontFamily={HEAD} fontSize={96} fill="#ffffff">{Math.round(dead)}</text>
+        <text x={60} y={-4} textAnchor="start" fontFamily={HEAD} fontSize={36} fill="#c9d4ea">{'MUERTOS'}</text>
+        <text x={60} y={36} textAnchor="start" fontFamily={BODY} fontWeight={900} fontSize={22} fill="#8a93a8">AL MENOS</text>
+      </g>
+      <g transform={`translate(790 560) scale(${pop(f, ocT - 3, 12) * 0.95})`}>
+        <rect x={-210} y={-50} width={420} height={100} rx={20} fill="rgba(5,8,15,0.85)" stroke="#ffcc1f" strokeWidth={4} />
+        <text x={-130} y={22} textAnchor="middle" fontFamily={HEAD} fontSize={64} fill="#ffcc1f">{Math.round(surv)}</text>
+        <text x={50} y={16} textAnchor="middle" fontFamily={HEAD} fontSize={32} fill="#ffffff" opacity={pop(f, suT - 2, 10)}>SUPERVIVIENTES</text>
+      </g>
+    </svg>
+  );
+};

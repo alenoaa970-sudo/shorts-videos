@@ -1,0 +1,125 @@
+{
+ "fecha": "2026-11-29",
+ "tipo": "semanal",
+ "segments": [
+  {
+   "key": "intro",
+   "text": "¡Lo más importante de la semana, en un minuto! ¡Vamos!",
+   "title": "",
+   "costume": "anchor",
+   "serious": false,
+   "sfx": [
+    [
+     "minuto",
+     "ding",
+     0.35
+    ],
+    [
+     "vamos",
+     "whoosh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "key": "escrutinio",
+   "text": "España votó el domingo, con participación récord: más del sesenta y ocho por ciento a las seis de la tarde. Con el recuento en marcha, el PP gana las elecciones y, junto a Vox, supera la mayoría absoluta de ciento setenta y seis escaños.",
+   "title": "EL PP GANA EL 29-N",
+   "costume": "pundit",
+   "serious": false,
+   "sfx": [
+    [
+     "voto",
+     "whoosh",
+     0.4
+    ],
+    [
+     "record",
+     "ding",
+     0.35
+    ],
+    [
+     "gana",
+     "vine-boom",
+     0.35
+    ],
+    [
+     "absoluta",
+     "ding",
+     0.35
+    ]
+   ]
+  },
+  {
+   "key": "ormuzsemana",
+   "text": "Toda la semana, tensión en Ormuz. Irán asegura que varios petroleros han chocado con minas, sin verificar, y amenaza con romper el bloqueo naval de Estados Unidos. El Brent supera los noventa y tres dólares.",
+   "title": "MINAS Y BLOQUEO EN ORMUZ",
+   "costume": "navy",
+   "serious": true,
+   "sfx": [
+    [
+     "ormuz",
+     "impact",
+     0.25
+    ],
+    [
+     "minas",
+     "impact",
+     0.3
+    ]
+   ]
+  },
+  {
+   "key": "arancelsemana",
+   "text": "Trump prepara nuevos aranceles contra China, la Unión Europea y otras doce economías. El Ibex cae un dos por ciento en un día y el Nasdaq llega a perder un cuatro. Mi maletín también tiembla.",
+   "title": "TRUMP AMENAZA CON ARANCELES",
+   "costume": "business",
+   "serious": false,
+   "sfx": [
+    [
+     "aranceles",
+     "whoosh",
+     0.4
+    ],
+    [
+     "cae",
+     "whip",
+     0.35
+    ],
+    [
+     "tiembla",
+     "switch",
+     0.4
+    ]
+   ]
+  },
+  {
+   "key": "medemresemana",
+   "text": "Frente a Ibiza vuelca el petrolero Med Emre, con siete mil toneladas de gasóleo. Muere uno de sus diecisiete tripulantes. Ahora lo remolcan a Cartagena, y Murcia recurre a los tribunales para frenarlo.",
+   "title": "VUELCA UN PETROLERO EN IBIZA",
+   "costume": "captain",
+   "serious": true,
+   "sfx": [
+    [
+     "vuelca",
+     "impact",
+     0.3
+    ]
+   ]
+  },
+  {
+   "key": "cayucosemana",
+   "text": "Y tragedia en El Hierro: al menos diez migrantes mueren en un cayuco. Ochenta y cuatro supervivientes llegan a La Restinga. ¡Sígueme para más!",
+   "title": "10 MUERTOS EN UN CAYUCO",
+   "costume": "maritime",
+   "serious": true,
+   "sfx": [
+    [
+     "tragedia",
+     "impact",
+     0.25
+    ]
+   ]
+  }
+ ]
+}
