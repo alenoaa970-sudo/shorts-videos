@@ -1,0 +1,12 @@
+{
+ "fecha": "2026-11-30",
+ "tipo": "diario",
+ "segments": [
+  {"key": "intro", "text": "¡Las noticias más importantes de las últimas veinticuatro horas, en un minuto! ¡Vamos!", "title": "", "costume": "anchor", "serious": false, "sfx": [["minuto", "ding", 0.35]]},
+  {"key": "victoriapp", "text": "El PP gana las elecciones con ciento treinta y dos escaños y el treinta y dos y medio por ciento de los votos. El PSOE logra ciento dieciséis y Vox sube a cincuenta y dos. PP y Vox suman ciento ochenta y cuatro: mayoría absoluta.", "title": "EL PP GANA EL 29-N", "costume": "pundit", "serious": false, "sfx": [["gana", "vine-boom", 0.3], ["absoluta", "ding", 0.3]]},
+  {"key": "nochelectoral", "text": "Sánchez reconoce la derrota, felicita a Feijóo y anuncia que el PSOE liderará la oposición. Feijóo promete: no les vamos a fallar. Participación casi récord: un ochenta por ciento, solo por detrás de mil novecientos ochenta y dos.", "title": "SÁNCHEZ RECONOCE LA DERROTA", "costume": "orator", "serious": false, "sfx": [["derrota", "whoosh", 0.25], ["récord", "ding", 0.3]]},
+  {"key": "ormuzcerrado", "text": "Irán insiste: el estrecho de Ormuz seguirá cerrado mientras Estados Unidos mantenga su bloqueo naval. Su Guardia Revolucionaria asegura que más petroleros han chocado con minas, sin confirmación independiente.", "title": "ORMUZ SEGUIRÁ CERRADO", "costume": "navy", "serious": true, "sfx": [["minas", "impact", 0.2]]},
+  {"key": "hierro219", "text": "En El Hierro, Salvamento Marítimo rescata a doscientas diecinueve personas en dos cayucos llegados de Gambia y Senegal. Una de ellas ha muerto.", "title": "UN MUERTO EN DOS CAYUCOS", "costume": "maritime", "serious": true, "sfx": []},
+  {"key": "opep", "text": "Y la OPEP y sus aliados mantienen su producción a comienzos de dos mil veintisiete: prorrogan el recorte de dos millones de barriles diarios y decidirán en junio. ¡Sígueme para más!", "title": "LA OPEP+ NO TOCA EL GRIFO", "costume": "oilman", "serious": false, "sfx": [["recorte", "switch", 0.25]]}
+ ]
+}

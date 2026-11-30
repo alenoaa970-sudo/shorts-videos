@@ -1,7 +1,7 @@
 import React from 'react';
 
 export type Expression = 'happy' | 'wink' | 'serious' | 'shock' | 'dizzy' | 'hearts' | 'stars';
-export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit';
+export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit' | 'orator' | 'oilman';
 export type ArmPose = 'thumb' | 'down' | 'hold' | 'punch';
 
 export type RobotProps = {
@@ -897,6 +897,55 @@ export const Robot: React.FC<RobotProps> = (p) => {
           <text x={410} y={1146} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={30} fill="#7dffb0">TÉCNICO</text>
         </g>
       )}
+      {costume === 'orator' && (
+        <g clipPath="url(#rb-torsoClip)">
+          {/* traje de noche electoral: americana gris marengo, camisa celeste y corbata neutra */}
+          <path d="M220 700 L860 700 L860 1200 L220 1200 Z" fill="#2c3242" stroke={OUT} strokeWidth={7} />
+          <path d="M470 694 L540 800 L610 694 Z" fill="#cfe2f5" stroke={OUT} strokeWidth={5} />
+          <path d="M520 760 L560 760 L572 1000 L540 1040 L508 1000 Z" fill="#7a5ab8" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M516 800 L566 840 M512 880 L570 920" stroke="#a88ae0" strokeWidth={6} />
+          <path d="M360 690 L470 694 L540 800 L440 1200 L330 1200 Z" fill="#3a4156" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M720 690 L610 694 L540 800 L640 1200 L750 1200 Z" fill="#3a4156" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M470 694 L430 820 L520 800 Z M610 694 L650 820 L560 800 Z" fill="#232838" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+          {/* micrófono de solapa y acreditación de prensa */}
+          <g transform="translate(660 860)">
+            <rect x={-14} y={-26} width={28} height={40} rx={12} fill="#1a1d26" stroke={OUT} strokeWidth={4} />
+            <path d="M0 14 Q 10 60 -20 110" stroke="#1a1d26" strokeWidth={5} fill="none" />
+          </g>
+          <g transform="translate(380 990)">
+            <path d="M-10 -150 L0 -40 M10 -150 L0 -40" stroke="#ffe14d" strokeWidth={8} />
+            <rect x={-70} y={-44} width={140} height={100} rx={10} fill="#ffffff" stroke={OUT} strokeWidth={5} />
+            <rect x={-70} y={-44} width={140} height={30} rx={10} fill="#e3122b" />
+            <text x={0} y={-22} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={22} fill="#fff">PRENSA</text>
+            <text x={0} y={24} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={30} fill={OUT}>29-N</text>
+          </g>
+          {/* botones de la americana */}
+          {[0, 1].map((i) => <circle key={i} cx={548} cy={1080 + i * 50} r={9} fill="#1a1d26" stroke="#5a6278" strokeWidth={3} />)}
+        </g>
+      )}
+      {costume === 'oilman' && (
+        <g clipPath="url(#rb-torsoClip)">
+          {/* mono naranja de plataforma petrolera con bandas reflectantes */}
+          <path d="M220 700 L860 700 L860 1200 L220 1200 Z" fill="#ff7a1f" stroke={OUT} strokeWidth={7} />
+          <path d="M220 980 L860 980 L860 1030 L220 1030 Z" fill="#d8dde6" />
+          <path d="M220 992 L860 992 M220 1018 L860 1018" stroke="#a8b0bf" strokeWidth={5} />
+          <path d="M360 700 L360 1200 M720 700 L720 1200" stroke="#d8dde6" strokeWidth={34} />
+          <path d="M360 700 L360 1200 M720 700 L720 1200" stroke="#a8b0bf" strokeWidth={6} strokeDasharray="20 14" />
+          <path d="M540 700 L540 1200" stroke="#c25a10" strokeWidth={8} />
+          <path d="M534 720 L534 1180" stroke="#9aa3b4" strokeWidth={4} strokeDasharray="6 8" />
+          {/* parche con gota de crudo */}
+          <g transform="translate(450 860)">
+            <circle r={52} fill="#14161c" stroke={OUT} strokeWidth={5} />
+            <path d="M0 -34 Q -26 4 -20 16 Q -12 36 0 36 Q 12 36 20 16 Q 26 4 0 -34 Z" fill="#ffb21f" stroke={OUT} strokeWidth={3} />
+          </g>
+          {/* manchas de petróleo */}
+          <path d="M640 1090 q 20 -18 40 0 q 14 20 -6 30 q -24 12 -34 -30 Z" fill="#14161c" opacity={0.85} />
+          <path d="M290 1120 q 14 -10 26 2 q 6 14 -8 18 q -18 2 -18 -20 Z" fill="#14161c" opacity={0.8} />
+          {/* bolsillo con llave inglesa */}
+          <rect x={590} y={820} width={110} height={90} rx={8} fill="#e86a12" stroke={OUT} strokeWidth={5} />
+          <path d="M620 800 L620 840 M608 800 Q 620 780 632 800" stroke="#c9ced8" strokeWidth={10} strokeLinecap="round" fill="none" />
+        </g>
+      )}
       {costume === 'postman' && (
         <g clipPath="url(#rb-torsoClip)">
           {/* polo amarillo de cartero con franjas azules */}
@@ -1242,6 +1291,31 @@ export const Robot: React.FC<RobotProps> = (p) => {
             <rect x={-60} y={-26} width={120} height={44} rx={10} fill="#e3122b" stroke={OUT} strokeWidth={5} />
             <circle cx={-36} cy={-4} r={8} fill="#ffffff" opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 0.25))} />
             <text x={10} y={8} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={28} fill="#ffffff">EN VIVO</text>
+          </g>
+        </g>
+      )}
+      {costume === 'orator' && (
+        <g>
+          {/* diadema con micrófono de presentador */}
+          <path d="M250 420 Q 250 120 540 110 Q 830 120 830 420" fill="none" stroke="#1a1d26" strokeWidth={22} />
+          <rect x={222} y={380} width={56} height={110} rx={20} fill="#2a2f3a" stroke={OUT} strokeWidth={6} />
+          <rect x={802} y={380} width={56} height={110} rx={20} fill="#2a2f3a" stroke={OUT} strokeWidth={6} />
+          <path d="M250 480 Q 280 600 420 600" fill="none" stroke="#1a1d26" strokeWidth={8} />
+          <rect x={410} y={586} width={44} height={28} rx={12} fill="#1a1d26" stroke="#ff3b4e" strokeWidth={3} />
+        </g>
+      )}
+      {costume === 'oilman' && (
+        <g>
+          {/* casco blanco de obra con gota de crudo y linterna */}
+          <path d="M260 306 Q 262 110 540 100 Q 818 110 820 306 Z" fill="#f4f6fa" stroke={OUT} strokeWidth={9} />
+          <path d="M500 104 L500 300 M580 104 L580 300" stroke="#cfd5e0" strokeWidth={14} />
+          <path d="M230 300 Q 540 268 850 300 L846 336 Q 540 304 234 336 Z" fill="#dde2ea" stroke={OUT} strokeWidth={7} />
+          <g transform="translate(540 214)">
+            <path d="M0 -44 Q -32 6 -26 22 Q -16 46 0 46 Q 16 46 26 22 Q 32 6 0 -44 Z" fill="#14161c" stroke={OUT} strokeWidth={4} />
+          </g>
+          <g transform="translate(700 200)">
+            <rect x={-30} y={-24} width={60} height={48} rx={10} fill="#3a3f4c" stroke={OUT} strokeWidth={5} />
+            <circle r={14} fill="#fff6b0" />
           </g>
         </g>
       )}
