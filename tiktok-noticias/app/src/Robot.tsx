@@ -1,7 +1,7 @@
 import React from 'react';
 
 export type Expression = 'happy' | 'wink' | 'serious' | 'shock' | 'dizzy' | 'hearts' | 'stars';
-export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit' | 'orator' | 'oilman';
+export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit' | 'orator' | 'oilman' | 'packer' | 'lineman';
 export type ArmPose = 'thumb' | 'down' | 'hold' | 'punch';
 
 export type RobotProps = {
@@ -946,6 +946,61 @@ export const Robot: React.FC<RobotProps> = (p) => {
           <path d="M620 800 L620 840 M608 800 Q 620 780 632 800" stroke="#c9ced8" strokeWidth={10} strokeLinecap="round" fill="none" />
         </g>
       )}
+      {costume === 'packer' && (
+        <g clipPath="url(#rb-torsoClip)">
+          {/* día de mudanza: camisa blanca remangada, chaleco de punto y caja de cartón con sus cosas */}
+          <path d="M220 700 L860 700 L860 1200 L220 1200 Z" fill="#eef2f8" stroke={OUT} strokeWidth={7} />
+          <path d="M470 694 L540 780 L610 694 Z" fill="#dfe6f0" stroke={OUT} strokeWidth={5} />
+          <path d="M330 700 L470 700 L540 790 L610 700 L750 700 L760 1200 L320 1200 Z" fill="#5a6a86" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M330 ${760 + i * 50} L750 ${760 + i * 50}`} stroke="#4a5874" strokeWidth={4} />)}
+          {[0, 1, 2].map((i) => <circle key={i} cx={540} cy={830 + i * 60} r={9} fill="#eef2f8" stroke={OUT} strokeWidth={3} />)}
+          {/* caja de cartón */}
+          <g transform="translate(540 1050)">
+            {/* planta */}
+            <path d="M-120 -90 L-120 -150" stroke="#2f7a3a" strokeWidth={8} />
+            <ellipse cx={-145} cy={-150} rx={30} ry={14} fill="#43a352" stroke={OUT} strokeWidth={4} transform="rotate(-30 -145 -150)" />
+            <ellipse cx={-95} cy={-165} rx={30} ry={14} fill="#43a352" stroke={OUT} strokeWidth={4} transform="rotate(30 -95 -165)" />
+            <ellipse cx={-120} cy={-190} rx={14} ry={28} fill="#55c064" stroke={OUT} strokeWidth={4} />
+            {/* carpetas y taza */}
+            <rect x={-40} y={-170} width={70} height={100} rx={4} fill="#ffd23f" stroke={OUT} strokeWidth={4} transform="rotate(-8)" />
+            <rect x={0} y={-160} width={70} height={90} rx={4} fill="#4d9bff" stroke={OUT} strokeWidth={4} transform="rotate(6)" />
+            <path d="M95 -130 L155 -130 L150 -80 L100 -80 Z" fill="#ffffff" stroke={OUT} strokeWidth={4} />
+            <path d="M155 -120 Q 178 -112 152 -92" fill="none" stroke={OUT} strokeWidth={5} />
+            <path d="M-220 -90 L220 -90 L200 150 L-200 150 Z" fill="#c8924f" stroke={OUT} strokeWidth={7} strokeLinejoin="round" />
+            <path d="M-220 -90 L-260 -40 L-210 -30 Z M220 -90 L260 -40 L210 -30 Z" fill="#b07a3a" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+            <path d="M-40 -90 L-40 20 M40 -90 L40 20" stroke="#e2c08a" strokeWidth={16} opacity={0.8} />
+            <rect x={-90} y={30} width={180} height={60} rx={6} fill="#f6ead2" stroke={OUT} strokeWidth={4} />
+            <text x={0} y={72} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={34} fill={OUT}>MUDANZA</text>
+          </g>
+        </g>
+      )}
+      {costume === 'lineman' && (
+        <g clipPath="url(#rb-torsoClip)">
+          {/* técnico de red eléctrica: mono azul, chaleco de alta visibilidad y cinturón de herramientas */}
+          <path d="M220 700 L860 700 L860 1200 L220 1200 Z" fill="#1f3a6e" stroke={OUT} strokeWidth={7} />
+          <path d="M300 700 L470 700 L520 1200 L300 1200 Z M780 700 L610 700 L560 1200 L780 1200 Z" fill="#d7f20f" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M300 860 L515 860 M565 860 L780 860 M300 940 L520 940 M560 940 L780 940" stroke="#cfd6e2" strokeWidth={22} />
+          <path d="M300 860 L515 860 M565 860 L780 860 M300 940 L520 940 M560 940 L780 940" stroke="#9aa6ba" strokeWidth={4} strokeDasharray="14 10" />
+          {/* parche con rayo */}
+          <g transform="translate(420 780)">
+            <circle r={40} fill="#14161c" stroke={OUT} strokeWidth={4} />
+            <path d="M6 -28 L-16 6 L2 6 L-6 30 L18 -6 L0 -6 Z" fill="#ffd23f" stroke={OUT} strokeWidth={2} />
+          </g>
+          {/* cinturón con alicates y destornillador */}
+          <rect x={220} y={1060} width={640} height={46} fill="#3a2a1a" stroke={OUT} strokeWidth={5} />
+          <rect x={510} y={1056} width={60} height={54} rx={6} fill="#c9ced8" stroke={OUT} strokeWidth={5} />
+          <g transform="translate(680 1110)">
+            <rect x={-40} y={0} width={80} height={80} rx={8} fill="#5a4028" stroke={OUT} strokeWidth={5} />
+            <path d="M-14 0 L-20 -60 M14 0 L20 -60" stroke="#e3122b" strokeWidth={12} strokeLinecap="round" />
+            <path d="M-20 -60 L-6 -90 M20 -60 L6 -90" stroke="#9aa3b4" strokeWidth={8} strokeLinecap="round" />
+          </g>
+          <g transform="translate(380 1110)">
+            <rect x={-30} y={0} width={60} height={70} rx={8} fill="#5a4028" stroke={OUT} strokeWidth={5} />
+            <rect x={-8} y={-50} width={16} height={50} rx={4} fill="#ffd23f" stroke={OUT} strokeWidth={3} />
+            <path d="M0 -50 L0 -96" stroke="#9aa3b4" strokeWidth={6} />
+          </g>
+        </g>
+      )}
       {costume === 'postman' && (
         <g clipPath="url(#rb-torsoClip)">
           {/* polo amarillo de cartero con franjas azules */}
@@ -1317,6 +1372,29 @@ export const Robot: React.FC<RobotProps> = (p) => {
             <rect x={-30} y={-24} width={60} height={48} rx={10} fill="#3a3f4c" stroke={OUT} strokeWidth={5} />
             <circle r={14} fill="#fff6b0" />
           </g>
+        </g>
+      )}
+      {costume === 'packer' && (
+        <g>
+          {/* gorra plana de paño, tono discreto */}
+          <path d="M280 300 Q 290 150 540 140 Q 790 150 800 300 Q 540 270 280 300 Z" fill="#6b6f7a" stroke={OUT} strokeWidth={9} />
+          <path d="M300 300 Q 540 262 800 300 Q 880 320 870 350 Q 600 300 300 336 Z" fill="#555a66" stroke={OUT} strokeWidth={7} strokeLinejoin="round" />
+          {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${330 + i * 80} 290 L${360 + i * 70} 170`} stroke="#5a5e69" strokeWidth={4} />)}
+          <circle cx={540} cy={148} r={14} fill="#555a66" stroke={OUT} strokeWidth={4} />
+        </g>
+      )}
+      {costume === 'lineman' && (
+        <g>
+          {/* casco amarillo dieléctrico con frontal encendido */}
+          <path d="M256 306 Q 258 106 540 96 Q 822 106 824 306 Z" fill="#ffd23f" stroke={OUT} strokeWidth={9} />
+          <path d="M540 98 L540 300" stroke="#e8b81f" strokeWidth={26} />
+          <path d="M226 300 Q 540 266 854 300 L850 338 Q 540 302 230 338 Z" fill="#f0c020" stroke={OUT} strokeWidth={7} />
+          <g transform="translate(540 236)">
+            <rect x={-46} y={-30} width={92} height={56} rx={14} fill="#2a2f3a" stroke={OUT} strokeWidth={5} />
+            <circle r={20} fill="#fffbd0" />
+            <circle r={34} fill="#fffbd0" opacity={0.25 + 0.15 * Math.sin(t * 0.3)} />
+          </g>
+          <path d="M380 210 L360 250 L376 250 L366 282 L396 236 L380 236 Z" fill={OUT} />
         </g>
       )}
       {costume === 'postman' && (

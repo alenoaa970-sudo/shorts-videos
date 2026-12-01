@@ -1,0 +1,95 @@
+{
+ "fecha": "2026-12-01",
+ "tipo": "diario",
+ "segments": [
+  {
+   "key": "intro",
+   "text": "¡Las noticias más importantes de las últimas veinticuatro horas, en un minuto! ¡Vamos!",
+   "title": "",
+   "costume": "anchor",
+   "serious": false,
+   "sfx": [
+    [
+     "minuto",
+     "ding",
+     0.35
+    ]
+   ]
+  },
+  {
+   "key": "sanchezdimite",
+   "text": "Pedro Sánchez dimite como líder del PSOE tras perder las elecciones: desde hoy, dice, es un militante más. No recogerá su acta de diputado y una gestora dirigirá el partido. Seguirá como presidente en funciones hasta la investidura de Feijóo.",
+   "title": "SÁNCHEZ DEJA EL PSOE",
+   "costume": "packer",
+   "serious": false,
+   "sfx": [
+    [
+     "dimite",
+     "vine-boom",
+     0.3
+    ],
+    [
+     "gestora",
+     "switch",
+     0.25
+    ]
+   ]
+  },
+  {
+   "key": "drongolfo",
+   "text": "En Ormuz, Estados Unidos destruye un dron naval iraní que iba a sembrar minas, antes de que pudiera soltarlas. Irán dice que las negociaciones no avanzan.",
+   "title": "EE. UU. DESTRUYE UN DRON IRANÍ",
+   "costume": "navy",
+   "serious": true,
+   "sfx": [
+    [
+     "destruye",
+     "impact",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "apagonucrania",
+   "text": "Rusia ataca con drones subestaciones eléctricas en seis regiones de Ucrania: hay cortes de luz en nueve. En Zaporiyia, nueve heridos.",
+   "title": "APAGONES EN UCRANIA",
+   "costume": "lineman",
+   "serious": true,
+   "sfx": [
+    [
+     "ataca",
+     "impact",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "sarkozy",
+   "text": "En Francia, la justicia confirma cinco años de cárcel para Nicolas Sarkozy por la financiación libia de su campaña de dos mil siete. No podrá votar en las presidenciales, aunque por ahora no entra en prisión: recurrirá.",
+   "title": "SARKOZY: CINCO AÑOS",
+   "costume": "judge",
+   "serious": false,
+   "sfx": [
+    [
+     "confirma",
+     "impact",
+     0.25
+    ]
+   ]
+  },
+  {
+   "key": "ibexplano",
+   "text": "Y la Bolsa ni se inmuta: el Ibex cierra plano, cerca de diecinueve mil cuatrocientos puntos, y Puig sube más de un cinco por ciento. ¡Sígueme para más!",
+   "title": "EL IBEX, PLANO TRAS EL 29-N",
+   "costume": "business",
+   "serious": false,
+   "sfx": [
+    [
+     "plano",
+     "ding",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

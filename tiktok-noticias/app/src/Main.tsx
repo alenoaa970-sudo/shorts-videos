@@ -4,7 +4,7 @@ import { loadFont as loadAnton } from '@remotion/google-fonts/Anton';
 import { loadFont as loadMont } from '@remotion/google-fonts/Montserrat';
 import { Robot, Expression, Costume, ArmPose, RobotProps } from './Robot';
 import { TL, Seg, lerp, pop, wordAt, talkAt, segAt, rnd } from './util';
-import { IntroScene, DebateScene, CanariasScene, TiempoScene, BebesScene, IranScene, ChinaScene, VoyagerScene, ShenzhenScene, PrestamoScene, DecretosScene, HuelgaScene, CumbreScene, CaraACaraScene, MyanmarScene, BolsaScene, AtaqueScene, PoloniaScene, ViernesNegroScene, VotoNietosScene, BareinScene, RutteScene, CampanaScene, FranciaScene, TrioScene, OleadaScene, DesplomeScene, UrnasScene, GolfoScene, DymerScene, UltimatumScene, DomingoScene, Cop31Scene, AmnistiaScene, DebateOchoScene, HuangScene, CayucosScene, MinasScene, PermisosScene, DeficitScene, ZaporiyiaScene, ArancelesScene, CairoScene, PuigdemontScene, PetrolerosScene, CosBceScene, MedEmreScene, UmeHierroScene, DebateCuatroScene, CumbreUeScene, CayucoHierroScene, PensionesScene, VotoCorreoScene, MfpUeScene, DronLetoniaScene, DiaUrnasScene, RemolqueScene, BloqueoScene, TaiwanScene, EscrutinioScene, OrmuzSemanaScene, ArancelSemanaScene, MedEmreSemanaScene, CayucoSemanaScene, VictoriaPPScene, NocheElectoralScene, OrmuzCerradoScene, Hierro219Scene, OpepScene } from './Scenes';
+import { IntroScene, DebateScene, CanariasScene, TiempoScene, BebesScene, IranScene, ChinaScene, VoyagerScene, ShenzhenScene, PrestamoScene, DecretosScene, HuelgaScene, CumbreScene, CaraACaraScene, MyanmarScene, BolsaScene, AtaqueScene, PoloniaScene, ViernesNegroScene, VotoNietosScene, BareinScene, RutteScene, CampanaScene, FranciaScene, TrioScene, OleadaScene, DesplomeScene, UrnasScene, GolfoScene, DymerScene, UltimatumScene, DomingoScene, Cop31Scene, AmnistiaScene, DebateOchoScene, HuangScene, CayucosScene, MinasScene, PermisosScene, DeficitScene, ZaporiyiaScene, ArancelesScene, CairoScene, PuigdemontScene, PetrolerosScene, CosBceScene, MedEmreScene, UmeHierroScene, DebateCuatroScene, CumbreUeScene, CayucoHierroScene, PensionesScene, VotoCorreoScene, MfpUeScene, DronLetoniaScene, DiaUrnasScene, RemolqueScene, BloqueoScene, TaiwanScene, EscrutinioScene, OrmuzSemanaScene, ArancelSemanaScene, MedEmreSemanaScene, CayucoSemanaScene, VictoriaPPScene, NocheElectoralScene, OrmuzCerradoScene, Hierro219Scene, OpepScene, SanchezDimiteScene, DronGolfoScene, ApagonUcraniaScene, SarkozyScene, IbexPlanoScene } from './Scenes';
 
 loadAnton();
 loadMont('normal', { weights: ['700', '800', '900'], subsets: ['latin', 'latin-ext'] });
@@ -29,6 +29,7 @@ const SCENES: Record<string, React.FC<{ f: number; seg: Seg; T: number }>> = {
   diaurnas: DiaUrnasScene, remolque: RemolqueScene, bloqueo: BloqueoScene, taiwan: TaiwanScene,
   escrutinio: EscrutinioScene, ormuzsemana: OrmuzSemanaScene, arancelsemana: ArancelSemanaScene, medemresemana: MedEmreSemanaScene, cayucosemana: CayucoSemanaScene,
   victoriapp: VictoriaPPScene, nochelectoral: NocheElectoralScene, ormuzcerrado: OrmuzCerradoScene, hierro219: Hierro219Scene, opep: OpepScene,
+  sanchezdimite: SanchezDimiteScene, drongolfo: DronGolfoScene, apagonucrania: ApagonUcraniaScene, sarkozy: SarkozyScene, ibexplano: IbexPlanoScene,
 };
 
 /* ---------- configuración del robot por noticia ---------- */
@@ -201,6 +202,18 @@ const robotFor = (seg: Seg, f: number, T: number): Omit<RobotProps, 't' | 'talk'
       return { costume: 'pundit', arm: 'thumb', expression: after('absoluta') ? 'stars' : after('gana') && !after('psoe') ? 'shock' : 'happy', armLift: pop(f, wordAt(seg, 'mayoria'), 6) * 0.5 };
     case 'nochelectoral':
       return { costume: 'orator', arm: 'down', expression: after('participacion') ? (after('record') && !after('solo') ? 'stars' : 'happy') : 'happy' };
+    case 'sanchezdimite':
+      return { costume: 'packer', arm: 'down', expression: 'serious' };
+    case 'drongolfo':
+      return { costume: 'navy', arm: 'down', expression: 'serious' };
+    case 'apagonucrania':
+      return { costume: 'lineman', arm: 'down', expression: 'serious' };
+    case 'sarkozy':
+      return { costume: 'judge', arm: 'hold', item: 'gavel', expression: 'serious' };
+    case 'ibexplano': {
+      const sT = wordAt(seg, 'sigueme');
+      return { costume: 'business', arm: f >= sT ? 'thumb' : 'hold', item: f >= sT ? 'none' : 'briefcase', expression: f >= sT ? 'wink' : after('puig') ? 'stars' : 'happy', armLift: pop(f, sT, 6) * 0.7 };
+    }
     case 'ormuzcerrado':
       return { costume: 'navy', arm: 'down', expression: 'serious' };
     case 'hierro219':
