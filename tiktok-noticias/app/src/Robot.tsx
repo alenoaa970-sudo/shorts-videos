@@ -1,7 +1,7 @@
 import React from 'react';
 
 export type Expression = 'happy' | 'wink' | 'serious' | 'shock' | 'dizzy' | 'hearts' | 'stars';
-export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit' | 'orator' | 'oilman' | 'packer' | 'lineman';
+export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit' | 'orator' | 'oilman' | 'packer' | 'lineman' | 'architect';
 export type ArmPose = 'thumb' | 'down' | 'hold' | 'punch';
 
 export type RobotProps = {
@@ -1001,6 +1001,42 @@ export const Robot: React.FC<RobotProps> = (p) => {
           </g>
         </g>
       )}
+      {costume === 'architect' && (
+        <g clipPath="url(#rb-torsoClip)">
+          {/* arquitecto/constructor: camisa azul claro, chaleco gris con bolsillos, planos enrollados y metro */}
+          <path d="M220 700 L860 700 L860 1200 L220 1200 Z" fill="#cfe3f7" stroke={OUT} strokeWidth={7} />
+          {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M${250 + i * 70} 700 L${250 + i * 70} 1200`} stroke="#a9c6e6" strokeWidth={4} />)}
+          <path d="M488 696 L540 760 L592 696" fill="#ffffff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M528 740 L552 740 L560 960 L540 990 L520 960 Z" fill="#1f3f8a" stroke={OUT} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M290 700 L470 700 L515 1200 L290 1200 Z M790 700 L610 700 L565 1200 L790 1200 Z" fill="#5a6476" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          {/* bolsillos del chaleco */}
+          <rect x={320} y={960} width={130} height={110} rx={10} fill="#4a5262" stroke={OUT} strokeWidth={5} />
+          <rect x={630} y={960} width={130} height={110} rx={10} fill="#4a5262" stroke={OUT} strokeWidth={5} />
+          {/* planos azules enrollados asomando del bolsillo */}
+          <g transform="translate(355 960) rotate(-12)">
+            <rect x={-18} y={-150} width={36} height={160} rx={6} fill="#2f6fd0" stroke={OUT} strokeWidth={4} />
+            <ellipse cx={0} cy={-150} rx={18} ry={8} fill="#cfe0ff" stroke={OUT} strokeWidth={3} />
+            <path d="M-12 -110 L12 -100 M-12 -70 L12 -60" stroke="#cfe0ff" strokeWidth={3} />
+          </g>
+          <g transform="translate(410 965) rotate(8)">
+            <rect x={-14} y={-120} width={28} height={130} rx={6} fill="#f1ecd8" stroke={OUT} strokeWidth={4} />
+            <ellipse cx={0} cy={-120} rx={14} ry={6} fill="#ffffff" stroke={OUT} strokeWidth={3} />
+          </g>
+          {/* lápiz y escuadra */}
+          <g transform="translate(700 940) rotate(10)">
+            <rect x={-7} y={-90} width={14} height={100} fill="#ffcf2e" stroke={OUT} strokeWidth={3} />
+            <path d="M-7 -90 L0 -110 L7 -90 Z" fill="#f2d2a0" stroke={OUT} strokeWidth={3} />
+          </g>
+          <path d="M650 1060 L650 960 L740 1060 Z" fill="none" stroke="#ff7a1f" strokeWidth={7} strokeLinejoin="round" />
+          {/* metro amarillo colgando del cinturón */}
+          <rect x={220} y={1100} width={640} height={36} fill="#2a2f3a" stroke={OUT} strokeWidth={5} />
+          <g transform="translate(720 1150)">
+            <rect x={-44} y={-36} width={88} height={78} rx={18} fill="#ffd23f" stroke={OUT} strokeWidth={5} />
+            <circle r={16} fill="#2a2f3a" />
+            <rect x={-60} y={24} width={40} height={10} fill="#ffd23f" stroke={OUT} strokeWidth={2} />
+          </g>
+        </g>
+      )}
       {costume === 'postman' && (
         <g clipPath="url(#rb-torsoClip)">
           {/* polo amarillo de cartero con franjas azules */}
@@ -1395,6 +1431,21 @@ export const Robot: React.FC<RobotProps> = (p) => {
             <circle r={34} fill="#fffbd0" opacity={0.25 + 0.15 * Math.sin(t * 0.3)} />
           </g>
           <path d="M380 210 L360 250 L376 250 L366 282 L396 236 L380 236 Z" fill={OUT} />
+        </g>
+      )}
+      {costume === 'architect' && (
+        <g>
+          {/* casco blanco de obra con lápiz detrás y planos de la "reconstrucción" */}
+          <path d="M256 306 Q 258 106 540 96 Q 822 106 824 306 Z" fill="#f4f6fa" stroke={OUT} strokeWidth={9} />
+          <path d="M400 130 Q 540 100 680 130 L670 300 L410 300 Z" fill="#e2e6ee" stroke={OUT} strokeWidth={5} />
+          <path d="M226 300 Q 540 266 854 300 L850 338 Q 540 302 230 338 Z" fill="#dfe3ea" stroke={OUT} strokeWidth={7} />
+          <rect x={470} y={200} width={140} height={50} rx={10} fill="#1f3f8a" stroke={OUT} strokeWidth={4} />
+          <text x={540} y={237} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={34} fill="#ffffff">PLAN</text>
+          <g transform="translate(800 200) rotate(-35)">
+            <rect x={-10} y={-80} width={20} height={150} fill="#ffcf2e" stroke={OUT} strokeWidth={4} />
+            <path d="M-10 -80 L0 -108 L10 -80 Z" fill="#f2d2a0" stroke={OUT} strokeWidth={4} />
+            <rect x={-10} y={60} width={20} height={20} fill="#ff8fa0" stroke={OUT} strokeWidth={4} />
+          </g>
         </g>
       )}
       {costume === 'postman' && (

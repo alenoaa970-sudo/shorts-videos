@@ -1,0 +1,91 @@
+{
+ "fecha": "2026-12-02",
+ "tipo": "diario",
+ "segments": [
+  {
+   "key": "intro",
+   "text": "¡Las noticias más importantes de las últimas veinticuatro horas, en un minuto! ¡Vamos!",
+   "title": "",
+   "costume": "anchor",
+   "serious": false,
+   "sfx": [
+    [
+     "minuto",
+     "ding",
+     0.35
+    ]
+   ]
+  },
+  {
+   "key": "naufragiomauritania",
+   "text": "Tragedia en la ruta a Canarias: al menos cien migrantes mueren al naufragar un cayuco frente a Mauritania. Había salido de Senegal con unas trescientas personas. Más de cien fueron rescatadas y hay decenas de desaparecidos.",
+   "title": "CIEN MUERTOS RUMBO A CANARIAS",
+   "costume": "maritime",
+   "serious": true,
+   "sfx": [
+    [
+     "naufragar",
+     "impact",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "feijooplan",
+   "text": "Feijóo presenta once prioridades para gobernar: vivienda, inmigración, pensiones e impuestos. Y recuerda a Vox que el PP aporta el setenta y dos por ciento de los diputados del cambio. El PSOE elegirá el sábado la gestora que sustituye a Sánchez.",
+   "title": "FEIJÓO: ONCE PRIORIDADES",
+   "costume": "architect",
+   "serious": false,
+   "sfx": [
+    [
+     "once",
+     "ding",
+     0.3
+    ],
+    [
+     "setenta",
+     "whoosh",
+     0.3
+    ],
+    [
+     "gestora",
+     "switch",
+     0.25
+    ]
+   ]
+  },
+  {
+   "key": "kievdia",
+   "text": "Ataque ruso a plena luz del día: cuarenta misiles y casi cien drones contra Ucrania. En Kiev, al menos cinco muertos y treinta y cinco heridos. Y en Cherkasi, un misil alcanza el único puente de la ciudad sobre el Dniéper.",
+   "title": "ATAQUE RUSO DE DÍA SOBRE KIEV",
+   "costume": "rescuer",
+   "serious": true,
+   "sfx": [
+    [
+     "ataque",
+     "impact",
+     0.2
+    ]
+   ]
+  },
+  {
+   "key": "brentormuz",
+   "text": "Irán dice que tres petroleros chocan con sus minas en Ormuz, algo que nadie ha confirmado. El Brent sube casi un cinco por ciento, hasta noventa y cuatro dólares y medio. Y el Ibex gana un cero coma cuatro. ¡Sígueme para más!",
+   "title": "EL PETRÓLEO SE DISPARA",
+   "costume": "oilman",
+   "serious": false,
+   "sfx": [
+    [
+     "brent",
+     "whoosh",
+     0.3
+    ],
+    [
+     "ibex",
+     "ding",
+     0.3
+    ]
+   ]
+  }
+ ]
+}
