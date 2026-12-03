@@ -7869,3 +7869,490 @@ export const BrentOrmuzScene: React.FC<P> = ({ f, T, seg }) => {
     </svg>
   );
 };
+
+/* ===================== 03-12: OLA DE ATAQUES RUSOS (24 MUERTOS), JÁRKOV Y EMBAJADA ALEMANA EN KIEV ===================== */
+export const GermanyFlag: React.FC<{ x: number; y: number; w: number; h: number }> = ({ x, y, w, h }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h / 3} fill="#111111" />
+    <rect x={x} y={y + h / 3} width={w} height={h / 3} fill="#dd0000" />
+    <rect x={x} y={y + (2 * h) / 3} width={w} height={h / 3} fill="#ffce00" />
+    <rect x={x} y={y} width={w} height={h} fill="none" stroke={OUT} strokeWidth={5} />
+  </g>
+);
+const Bus: React.FC<{ x: number; y: number; s: number; T: number; burn: number; c: string; i: number }> = ({ x, y, s, T, burn, c, i }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-120} y={-80} width={240} height={90} rx={14} fill={burn > 0.5 ? '#2a2a30' : c} stroke={OUT} strokeWidth={5} />
+    {[-96, -50, -4, 42].map((wx) => <rect key={wx} x={wx} y={-68} width={38} height={34} rx={4} fill={burn > 0.5 ? (Math.sin(T * 0.7 + wx) > 0 ? '#ff8a1f' : '#3a2a1a') : '#bfe6ff'} stroke={OUT} strokeWidth={3} />)}
+    <rect x={88} y={-68} width={24} height={70} rx={3} fill={burn > 0.5 ? '#1c1c22' : '#e8ecf4'} stroke={OUT} strokeWidth={3} />
+    <rect x={-120} y={-22} width={240} height={8} fill={burn > 0.5 ? '#141418' : '#ffffff'} opacity={0.6} />
+    <circle cx={-70} cy={12} r={16} fill={OUT} /><circle cx={70} cy={12} r={16} fill={OUT} />
+    {burn > 0 && <Flame x={-20} y={-80} s={0.55 * burn} T={T + i * 11} />}
+    {burn > 0 && [0, 1, 2].map((k) => {
+      const g = ((T * 0.8 + k * 26 + i * 9) % 80) / 80;
+      return <circle key={k} cx={-10 + Math.sin(g * 5 + k + i) * 24} cy={-120 - g * 160} r={20 + g * 36} fill="#2c2f36" opacity={0.6 * (1 - g) * burn} />;
+    })}
+  </g>
+);
+export const EmbajadaKievScene: React.FC<P> = ({ f, T, seg }) => {
+  const nuT = wordAt(seg, 'nueva'), olT = wordAt(seg, 'ola'), ucT = wordAt(seg, 'ucrania'), veT = wordAt(seg, 'veinticuatro'), muT = wordAt(seg, 'muertos');
+  const noT = wordAt(seg, 'noventa'), heT = wordAt(seg, 'heridos'), jaT = wordAt(seg, 'jarkov'), esT = wordAt(seg, 'estacion'), auT = wordAt(seg, 'autobuses');
+  const kiT = wordAt(seg, 'kiev'), drT = wordAt(seg, 'dron'), caT = wordAt(seg, 'cae'), emT = wordAt(seg, 'embajada'), alT = wordAt(seg, 'alemana');
+  const ph1 = lerp(f, [jaT - 8, jaT], [1, 0], null);
+  const ph2 = lerp(f, [jaT - 6, jaT + 2], [0, 1], null) * lerp(f, [kiT - 8, kiT], [1, 0], null);
+  const ph3 = lerp(f, [kiT - 6, kiT + 2], [0, 1], null);
+  const dead = lerp(f, [veT - 2, veT + 18], [0, 24]);
+  const hurt = lerp(f, [noT - 2, noT + 18], [0, 90]);
+  const busBurn = lerp(f, [esT, esT + 16], [0, 1]);
+  const droneP = lerp(f, [drT - 4, caT + 6], [0, 1], null);
+  const crash = lerp(f, [caT + 4, caT + 16], [0, 1]);
+  // mapa de Ucrania simplificado
+  const UA = 'M150 620 L260 560 L380 545 L470 520 L560 530 L650 505 L760 520 L860 560 L940 600 L960 680 L900 740 L820 760 L760 820 L660 840 L600 900 L520 880 L470 820 L380 800 L300 760 L200 740 L140 690 Z';
+  const cities: [number, number, string, number][] = [[520, 610, 'KIEV', olT + 6], [790, 620, 'JÁRKOV', olT + 12], [760, 760, 'ZAPORIYIA', olT + 18], [650, 640, 'POLTAVA', olT + 22], [530, 545, 'CHERNÍGOV', olT + 26]];
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="ek-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0c1424" /><stop offset="1" stopColor="#04070e" /></linearGradient>
+        <radialGradient id="ek-boom"><stop offset="0" stopColor="#fff6c8" /><stop offset="0.35" stopColor="#ffb02e" /><stop offset="0.7" stopColor="#ff3b1f" stopOpacity="0.7" /><stop offset="1" stopColor="#ff3b1f" stopOpacity="0" /></radialGradient>
+        <linearGradient id="ek-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a5a74" /><stop offset="1" stopColor="#a6b0c0" /></linearGradient>
+        <linearGradient id="ek-sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a2438" /><stop offset="1" stopColor="#5a6478" /></linearGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="#05080f" />
+      {/* ===== fase 1: mapa con la ola de ataques ===== */}
+      <g opacity={ph1}>
+        <rect y={460} width={1080} height={520} fill="url(#ek-bg)" />
+        {Array.from({ length: 10 }).map((_, i) => <path key={i} d={`M0 ${470 + i * 52} L1080 ${470 + i * 52}`} stroke="#3a5a8a" strokeOpacity={0.12} strokeWidth={2} />)}
+        <path d={UA} fill="#1f3a64" stroke="#ffd700" strokeWidth={5} opacity={pop(f, nuT, 12)} />
+        <path d={UA} fill="none" stroke="#0057b7" strokeWidth={14} opacity={0.25 * pop(f, nuT, 12)} />
+        {/* trayectorias desde el este */}
+        {cities.map(([cx, cy, , st], i) => {
+          const p = lerp(f, [st - 10, st], [0, 1], null);
+          return f >= st - 10 && f < st ? <Missile key={i} x={1100 - (1100 - cx) * p} y={500 + (cy - 500) * p} r={160 + i * 4} s={0.6} /> : null;
+        })}
+        {cities.map(([cx, cy, name, st], i) => {
+          const s = pop(f, st, 10);
+          const pulse = 1 + 0.25 * Math.sin(T * 0.3 + i);
+          return (
+            <g key={name} opacity={Math.min(1, s * 1.5)}>
+              <circle cx={cx} cy={cy} r={60 * s * pulse} fill="url(#ek-boom)" opacity={0.7} />
+              <circle cx={cx} cy={cy} r={12 * s} fill="#ff3b1f" stroke="#fff" strokeWidth={3} />
+              <text x={cx} y={cy - 26} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffffff" stroke={OUT} strokeWidth={5} paintOrder="stroke">{name}</text>
+            </g>
+          );
+        })}
+        <g transform="translate(90 520)" opacity={pop(f, ucT, 10)}><UkraineFlag x={-45} y={-27} w={90} h={54} /></g>
+        <Pill x={830} y={520} text="+ OTRAS DIEZ REGIONES" s={pop(f, ucT + 6, 10) * 0.5} bg="#2a3248" />
+        <g transform={`translate(540 905) scale(${pop(f, veT - 4, 10)})`} opacity={Math.min(1, pop(f, veT - 4, 10) * 1.5)}>
+          <rect x={-320} y={-62} width={640} height={124} rx={24} fill="#0a0d16" stroke="#e8e8e8" strokeWidth={4} opacity={0.94} />
+          <text x={-160} y={-16} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#d8d8d8">MUERTOS</text>
+          <text x={-160} y={42} textAnchor="middle" fontFamily={HEAD} fontSize={58} fill="#fff">{`${Math.round(dead)}`}</text>
+          <path d="M0 -44 L0 44" stroke="#3a4050" strokeWidth={4} />
+          <text x={160} y={-16} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#d8d8d8">HERIDOS</text>
+          <text x={160} y={42} textAnchor="middle" fontFamily={HEAD} fontSize={58} fill="#fff" opacity={pop(f, noT - 2, 10)}>{`+${Math.round(hurt)}`}</text>
+        </g>
+        <Pill x={540} y={820} text="AL MENOS" s={pop(f, veT - 6, 10) * 0.5 * (1 - lerp(f, [heT + 10, heT + 16], [0, 1]))} bg="#e3122b" />
+      </g>
+      {/* ===== fase 2: estación central de autobuses de Járkov ===== */}
+      <g opacity={ph2}>
+        <rect y={460} width={1080} height={520} fill="url(#ek-sky)" />
+        {/* edificios de fondo */}
+        {[[30, 160, 260], [200, 120, 200], [760, 140, 240], [910, 140, 300]].map(([x, w, h], i) => (
+          <g key={i}>
+            <rect x={x} y={880 - h} width={w} height={h} fill="#6a7282" stroke={OUT} strokeWidth={4} />
+            {Array.from({ length: Math.floor(h / 44) }).map((_, r) => Array.from({ length: Math.floor(w / 34) }).map((_, c) => (
+              <rect key={`${r}-${c}`} x={x + 10 + c * 34} y={880 - h + 14 + r * 44} width={18} height={22} fill={rnd(i * 50 + r * 7 + c) > 0.7 ? '#1c2230' : '#3a4252'} />
+            )))}
+          </g>
+        ))}
+        {/* edificio de la estación con marquesina */}
+        <g>
+          <rect x={300} y={640} width={460} height={240} fill="#c9c2b0" stroke={OUT} strokeWidth={5} />
+          <rect x={300} y={640} width={460} height={50} fill="#8a8272" stroke={OUT} strokeWidth={5} />
+          <text x={530} y={678} textAnchor="middle" fontFamily={HEAD} fontSize={32} fill="#fff">АВТОВОКЗАЛ</text>
+          {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={320 + i * 72} y={710} width={52} height={70} fill={busBurn > 0.4 && i > 1 && i < 5 ? '#1c1c22' : '#9fc8e8'} stroke={OUT} strokeWidth={3} />)}
+          <path d="M260 800 L800 800 L780 830 L280 830 Z" fill="#5a5f6a" stroke={OUT} strokeWidth={4} />
+        </g>
+        <rect y={880} width={1080} height={100} fill="#3a3d44" />
+        {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={40 + i * 180} y={925} width={90} height={8} fill="#d8d8d8" opacity={0.6} />)}
+        {/* autobuses alcanzados */}
+        <Bus x={200} y={900} s={0.85} T={T} burn={busBurn} c="#1f6fe0" i={0} />
+        <Bus x={540} y={910} s={0.9} T={T} burn={lerp(f, [esT + 6, esT + 20], [0, 1])} c="#ffd23f" i={1} />
+        <Bus x={870} y={900} s={0.85} T={T} burn={lerp(f, [esT + 10, esT + 24], [0, 1])} c="#2fb36a" i={2} />
+        {f >= esT - 12 && f < esT && <Missile x={lerp(f, [esT - 12, esT], [1100, 540], null)} y={lerp(f, [esT - 12, esT], [480, 760], null)} r={150} s={0.9} />}
+        <circle cx={540} cy={760} r={300 * busBurn} fill="url(#ek-boom)" opacity={busBurn > 0 ? 1 - busBurn * 0.8 : 0} />
+        <Pill x={540} y={540} text="JÁRKOV" s={pop(f, jaT, 10) * 0.85} bg="#2a3248" />
+        <Pill x={540} y={610} text="ESTACIÓN CENTRAL DE AUTOBUSES" s={pop(f, esT, 10) * 0.6} bg="#e3122b" />
+        <g transform="translate(990 520)" opacity={pop(f, jaT, 10)}><UkraineFlag x={-40} y={-24} w={80} h={48} /></g>
+      </g>
+      {/* ===== fase 3: un dron cae frente a la embajada alemana en Kiev ===== */}
+      <g opacity={ph3}>
+        <rect y={460} width={1080} height={520} fill="url(#ek-sky2)" />
+        {/* edificio de la embajada */}
+        <g>
+          <rect x={250} y={600} width={580} height={300} fill="#e8e2d2" stroke={OUT} strokeWidth={6} />
+          <path d="M230 600 L540 520 L850 600 Z" fill="#cfc8b6" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          {[300, 390, 480, 570, 660, 750].map((x, i) => (
+            <g key={x}>
+              <rect x={x} y={640} width={50} height={80} fill={crash > 0.3 && i > 1 && i < 5 ? '#1c2230' : '#9fc8e8'} stroke={OUT} strokeWidth={4} />
+              {crash > 0.3 && i > 1 && i < 5 && <path d={`M${x + 6} ${650} L${x + 26} ${680} L${x + 14} ${700} M${x + 26} ${680} L${x + 44} ${666}`} stroke="#d8eaff" strokeWidth={3} fill="none" />}
+              <rect x={x} y={760} width={50} height={80} fill="#9fc8e8" stroke={OUT} strokeWidth={4} />
+            </g>
+          ))}
+          <rect x={500} y={800} width={80} height={100} rx={8} fill="#6b4a2a" stroke={OUT} strokeWidth={5} />
+          {/* mástil y bandera alemana ondeando */}
+          <path d="M540 520 L540 440" stroke={OUT} strokeWidth={6} />
+          <g transform={`translate(544 444) skewY(${Math.sin(T * 0.2) * 4})`} opacity={pop(f, alT - 2, 10)}><GermanyFlag x={0} y={0} w={110} h={66} /></g>
+          <rect x={360} y={850} width={360} height={36} rx={6} fill="#2a2f3a" stroke={OUT} strokeWidth={4} opacity={pop(f, emT, 10)} />
+          <text x={540} y={877} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffffff" opacity={pop(f, emT, 10)}>BOTSCHAFT · EMBAJADA</text>
+        </g>
+        <rect y={900} width={1080} height={80} fill="#3a3d44" />
+        {/* coches en llamas cerca */}
+        <CarBurnt x={180} y={930} s={0.8} T={T} burn={crash} c="#1f6fe0" i={0} />
+        <CarBurnt x={920} y={930} s={0.8} T={T} burn={lerp(f, [caT + 10, caT + 22], [0, 1])} c="#e3122b" i={1} />
+        {/* el dron cayendo */}
+        {crash < 0.05 && <Drone x={lerp(droneP, [0, 1], [1150, 640])} y={lerp(droneP, [0, 1], [500, 920], (t) => t * t)} s={1.8} />}
+        <circle cx={640} cy={920} r={240 * crash} fill="url(#ek-boom)" opacity={crash > 0 ? 1 - crash * 0.8 : 0} />
+        {crash > 0 && Array.from({ length: 5 }).map((_, k) => {
+          const g = ((T * 0.7 + k * 24) % 120) / 120;
+          return <circle key={k} cx={640 + Math.sin(g * 5 + k) * 30} cy={900 - g * 300} r={28 + g * 60} fill="#2a2d33" opacity={0.55 * (1 - g) * crash} />;
+        })}
+        <Pill x={200} y={520} text="KIEV" s={pop(f, kiT, 10) * 0.8} bg="#2a3248" />
+        <Pill x={830} y={970} text="DAÑOS LEVES" s={pop(f, alT + 8, 10) * 0.5} bg="#2a3248" />
+        <g transform="translate(990 520)" opacity={pop(f, kiT, 10)}><UkraineFlag x={-40} y={-24} w={80} h={48} /></g>
+      </g>
+    </svg>
+  );
+};
+
+/* ===================== 03-12: MUERE WARREN BUFFETT A LOS 96 AÑOS ===================== */
+export const BuffettScene: React.FC<P> = ({ f, T, seg }) => {
+  const muT = wordAt(seg, 'muere'), waT = wordAt(seg, 'warren'), inT = wordAt(seg, 'inversor'), noT = wordAt(seg, 'noventa'), anT = wordAt(seg, 'anos');
+  const toT = wordAt(seg, 'tomo'), beT = wordAt(seg, 'berkshire'), miT = wordAt(seg, 'mil'), seT = wordAt(seg, 'sesenta'), coT = wordAt(seg, 'convirtio'), giT = wordAt(seg, 'gigante');
+  const ph1 = lerp(f, [toT - 8, toT], [1, 0], null);
+  const ph2 = lerp(f, [toT - 6, toT + 2], [0, 1], null);
+  const age = lerp(f, [noT - 2, anT + 6], [0, 96]);
+  const grow = lerp(f, [coT - 4, giT + 14], [0, 1], null);
+  const bars = Array.from({ length: 12 }).map((_, i) => Math.pow(1.48, i));
+  const maxB = bars[bars.length - 1];
+  const year = Math.round(lerp(f, [coT - 4, giT + 14], [1965, 2026], null));
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <radialGradient id="bf-bg" cx="50%" cy="45%" r="70%"><stop offset="0" stopColor="#2a2418" /><stop offset="1" stopColor="#07060a" /></radialGradient>
+        <linearGradient id="bf-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe9a0" /><stop offset="1" stopColor="#c8961e" /></linearGradient>
+        <radialGradient id="bf-glow"><stop offset="0" stopColor="#ffd77a" stopOpacity="0.5" /><stop offset="1" stopColor="#ffd77a" stopOpacity="0" /></radialGradient>
+        <linearGradient id="bf-chart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0b1a12" /><stop offset="1" stopColor="#020604" /></linearGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="#05060a" />
+      {/* ===== fase 1: tarjeta en memoria ===== */}
+      <g opacity={ph1}>
+        <rect y={460} width={1080} height={520} fill="url(#bf-bg)" />
+        <Particles T={T} n={30} color="#ffd77a" seed={71} speed={0.3} size={3} op={0.35} />
+        {/* velas a los lados */}
+        {[150, 930].map((x, i) => (
+          <g key={x} opacity={pop(f, muT + 4, 12)}>
+            <circle cx={x} cy={760} r={90} fill="url(#bf-glow)" opacity={0.7 + 0.2 * Math.sin(T * 0.4 + i)} />
+            <rect x={x - 22} y={780} width={44} height={150} rx={6} fill="#f4efe0" stroke={OUT} strokeWidth={4} />
+            <path d={`M${x} 780 L${x} 768`} stroke={OUT} strokeWidth={3} />
+            <path d={`M${x} 772 Q ${x - 14 + Math.sin(T * 0.6 + i) * 3} 750 ${x} 726 Q ${x + 14 + Math.sin(T * 0.6 + i) * 3} 750 ${x} 772 Z`} fill="#ffb21f" />
+            <path d={`M${x} 768 Q ${x - 6} 756 ${x} 744 Q ${x + 6} 756 ${x} 768 Z`} fill="#fff3c0" />
+          </g>
+        ))}
+        <g transform={`translate(540 700) scale(${pop(f, waT - 4, 12)})`} opacity={Math.min(1, pop(f, waT - 4, 12) * 1.5)}>
+          <rect x={-330} y={-190} width={660} height={380} rx={28} fill="#0d0c10" stroke="url(#bf-gold)" strokeWidth={8} />
+          <rect x={-306} y={-166} width={612} height={332} rx={18} fill="none" stroke="#c8961e" strokeWidth={2} opacity={0.6} />
+          {/* gafas redondas, su seña de identidad */}
+          <g transform="translate(0 -110)" stroke="#ffe9a0" strokeWidth={6} fill="none">
+            <circle cx={-46} cy={0} r={34} /><circle cx={46} cy={0} r={34} />
+            <path d="M-12 -4 Q 0 -14 12 -4 M-80 -6 L-110 -16 M80 -6 L110 -16" />
+          </g>
+          <text x={0} y={-20} textAnchor="middle" fontFamily={HEAD} fontSize={78} fill="url(#bf-gold)" letterSpacing={4}>WARREN BUFFETT</text>
+          <text x={0} y={40} textAnchor="middle" fontFamily={HEAD} fontSize={44} fill="#e8e2d0" letterSpacing={6}>1930 — 2026</text>
+          <path d="M-200 72 L200 72" stroke="#c8961e" strokeWidth={3} />
+          <text x={0} y={130} textAnchor="middle" fontFamily={HEAD} fontSize={64} fill="#ffffff" opacity={pop(f, noT - 2, 10)}>{`${Math.round(age)} AÑOS`}</text>
+        </g>
+        <Pill x={540} y={940} text="EL INVERSOR MÁS FAMOSO" s={pop(f, inT, 10) * 0.6} bg="#2a2418" color="#ffe9a0" />
+      </g>
+      {/* ===== fase 2: Berkshire Hathaway, de 1965 a gigante ===== */}
+      <g opacity={ph2}>
+        <rect y={460} width={1080} height={520} fill="url(#bf-chart)" />
+        {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M110 ${560 + i * 60} L970 ${560 + i * 60}`} stroke="#6affb0" strokeOpacity={0.08} strokeWidth={2} />)}
+        <g transform={`translate(540 540) scale(${pop(f, beT - 2, 10)})`}>
+          <rect x={-330} y={-46} width={660} height={92} rx={22} fill="#0a1f16" stroke="#2fe08a" strokeWidth={5} />
+          <text x={0} y={20} textAnchor="middle" fontFamily={HEAD} fontSize={52} fill="#ffffff" letterSpacing={3}>BERKSHIRE HATHAWAY</text>
+        </g>
+        {bars.map((b, i) => {
+          const show = lerp(grow, [i / bars.length, (i + 1) / bars.length], [0, 1], null);
+          const h = (b / maxB) * 290 * show + 6;
+          const x = 150 + i * 66;
+          return <rect key={i} x={x} y={920 - h} width={46} height={h} rx={6} fill={i === bars.length - 1 ? 'url(#bf-gold)' : '#2fe08a'} stroke={OUT} strokeWidth={3} opacity={0.35 + 0.65 * Math.min(1, show * 2)} />;
+        })}
+        <path d="M120 922 L960 922" stroke="#9adfbe" strokeWidth={4} />
+        <g transform={`translate(190 650) scale(${pop(f, miT, 9)})`}>
+          <rect x={-90} y={-40} width={180} height={80} rx={18} fill="#ffd23f" stroke={OUT} strokeWidth={5} />
+          <text x={0} y={20} textAnchor="middle" fontFamily={HEAD} fontSize={52} fill={OUT}>{f >= coT - 4 ? year : 1965}</text>
+        </g>
+        <BigText x={760} y={700} text="GIGANTE" s={pop(f, giT, 8)} size={96} fill="#ffe9a0" rot={-6} />
+        <Pill x={240} y={960} text="DESDE 1965" s={pop(f, seT + 6, 10) * 0.5} bg="#2a3248" />
+      </g>
+    </svg>
+  );
+};
+
+/* ===================== 03-12: INCENDIO MORTAL EN UNA VIVIENDA DE SANT BOI ===================== */
+export const SantBoiScene: React.FC<P> = ({ f, T, seg }) => {
+  const cuT = wordAt(seg, 'cuatro'), muT = wordAt(seg, 'muertos'), diT = wordAt(seg, 'diez'), heT = wordAt(seg, 'heridos'), inT = wordAt(seg, 'incendio');
+  const saT = wordAt(seg, 'sant'), baT = wordAt(seg, 'barcelona'), fuT = wordAt(seg, 'fuego'), maT = wordAt(seg, 'madrugada'), plT = wordAt(seg, 'planta');
+  const grT = wordAt(seg, 'grave');
+  const fire = lerp(f, [0, 20], [0.4, 1]) * lerp(f, [grT, grT + 30], [1, 0.6]);
+  const siren = Math.sin(T * 0.8) > 0;
+  const truck = lerp(f, [inT - 10, inT + 10], [-300, 0]);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="sb-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#060a1c" /><stop offset="1" stopColor="#24203a" /></linearGradient>
+        <radialGradient id="sb-glow"><stop offset="0" stopColor="#ff9a2e" stopOpacity="0.8" /><stop offset="1" stopColor="#ff5a1f" stopOpacity="0" /></radialGradient>
+        <radialGradient id="sb-blue"><stop offset="0" stopColor="#3aa0ff" stopOpacity="0.7" /><stop offset="1" stopColor="#3aa0ff" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="#04060e" />
+      <rect y={460} width={1080} height={520} fill="url(#sb-sky)" />
+      {/* luna y estrellas: de madrugada */}
+      <circle cx={900} cy={540} r={40} fill="#f4f0d8" opacity={0.85} />
+      <circle cx={916} cy={530} r={36} fill="#0a0e22" opacity={0.85} />
+      {Array.from({ length: 18 }).map((_, i) => <circle key={i} cx={rnd(i + 3) * 1080} cy={480 + rnd(i + 9) * 140} r={2} fill="#ffffff" opacity={0.3 + 0.5 * Math.abs(Math.sin(T * 0.07 + i))} />)}
+      {/* bloque de dos plantas tipo "casas baratas" */}
+      <g>
+        <rect x={250} y={620} width={580} height={300} fill="#b8a88a" stroke={OUT} strokeWidth={6} />
+        <rect x={240} y={604} width={600} height={22} fill="#8a7a60" stroke={OUT} strokeWidth={5} />
+        <path d="M250 770 L830 770" stroke={OUT} strokeWidth={4} opacity={0.6} />
+        {/* planta superior */}
+        {[300, 460, 620, 740].map((x) => <rect key={x} x={x} y={650} width={70} height={90} fill="#2a2a3a" stroke={OUT} strokeWidth={4} />)}
+        {/* planta baja: ventanas con rejas y fuego */}
+        {[300, 460, 740].map((x, i) => {
+          const burning = i < 2;
+          return (
+            <g key={x}>
+              <rect x={x} y={800} width={70} height={90} fill={burning ? '#ff8a1f' : '#2a2a3a'} stroke={OUT} strokeWidth={4} opacity={burning ? 0.6 + 0.4 * fire * Math.abs(Math.sin(T * 0.5 + i)) : 1} />
+              {[0, 1, 2, 3].map((k) => <path key={k} d={`M${x + 10 + k * 17} 800 L${x + 10 + k * 17} 890`} stroke="#1a1a20" strokeWidth={5} />)}
+              {burning && <Flame x={x + 35} y={800} s={0.6 * fire} T={T + i * 7} />}
+            </g>
+          );
+        })}
+        <rect x={600} y={800} width={70} height={120} fill="#5a3a22" stroke={OUT} strokeWidth={4} />
+        <circle cx={380} cy={800} r={240 * fire} fill="url(#sb-glow)" opacity={0.7} />
+        {/* humo saliendo */}
+        {Array.from({ length: 7 }).map((_, k) => {
+          const g = ((T * 0.6 + k * 17) % 120) / 120;
+          return <circle key={k} cx={380 + Math.sin(g * 4 + k) * 40 + g * 60} cy={780 - g * 320} r={30 + g * 70} fill="#2a2b33" opacity={0.6 * (1 - g)} />;
+        })}
+      </g>
+      <rect y={920} width={1080} height={60} fill="#22242c" />
+      {/* camión de bomberos con escalera */}
+      <g transform={`translate(${880 + truck} 900)`} opacity={pop(f, inT - 10, 12)}>
+        <rect x={-130} y={-80} width={260} height={90} rx={12} fill="#d4261c" stroke={OUT} strokeWidth={5} />
+        <rect x={60} y={-110} width={70} height={40} rx={8} fill="#d4261c" stroke={OUT} strokeWidth={5} />
+        <rect x={72} y={-104} width={46} height={26} fill="#9fc8e8" stroke={OUT} strokeWidth={3} />
+        <path d="M-120 -88 L40 -160" stroke="#d8d8d8" strokeWidth={14} />
+        <path d="M-120 -88 L40 -160" stroke={OUT} strokeWidth={3} strokeDasharray="6 14" />
+        <rect x={-110} y={-50} width={200} height={10} fill="#ffd23f" />
+        <rect x={80} y={-122} width={30} height={12} rx={4} fill={siren ? '#3aa0ff' : '#1a4a8a'} />
+        <circle cx={-80} cy={14} r={20} fill={OUT} /><circle cx={80} cy={14} r={20} fill={OUT} />
+        {siren && <circle cx={95} cy={-116} r={90} fill="url(#sb-blue)" />}
+      </g>
+      {/* datos */}
+      <Card x={250} y={540} w={330} h={120} s={pop(f, cuT - 2, 11) * 0.85} bg="#0a0d16">
+        <text x={0} y={-14} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#d8d8d8">MUERTOS</text>
+        <text x={0} y={44} textAnchor="middle" fontFamily={HEAD} fontSize={60} fill="#fff">4</text>
+      </Card>
+      <Card x={830} y={540} w={330} h={120} s={pop(f, diT - 2, 11) * 0.85} bg="#0a0d16">
+        <text x={0} y={-14} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#d8d8d8">HERIDOS</text>
+        <text x={0} y={44} textAnchor="middle" fontFamily={HEAD} fontSize={60} fill="#fff">+10</text>
+      </Card>
+      <Pill x={540} y={690} text="SANT BOI DE LLOBREGAT" s={pop(f, saT, 10) * 0.6 * (1 - lerp(f, [maT - 6, maT], [0, 1]))} bg="#2a3248" />
+      <Pill x={540} y={690} text="MADRUGADA · 4:00" s={pop(f, maT, 10) * 0.6 * (1 - lerp(f, [grT - 6, grT - 2], [0, 1]))} bg="#2a3248" />
+      <Pill x={330} y={950} text="PLANTA BAJA" s={pop(f, plT + 2, 10) * 0.55} bg="#e3122b" />
+      <Pill x={540} y={600} text="1 HERIDO GRAVE" s={pop(f, grT - 2, 10) * 0.6} bg="#e3122b" />
+    </svg>
+  );
+};
+
+/* ===================== 03-12: FRAGATA ESPAÑOLA ABORDA UN PETROLERO DE LA FLOTA FANTASMA RUSA ===================== */
+const Frigate: React.FC<{ x: number; y: number; s: number; T: number }> = ({ x, y, s, T }) => (
+  <g transform={`translate(${x} ${y + Math.sin(T * 0.1) * 3}) scale(${s})`}>
+    <path d="M-220 0 L230 0 L200 46 L-200 46 Z" fill="#7a8496" stroke={OUT} strokeWidth={5} />
+    <path d="M-220 0 L230 0 L226 10 L-216 10 Z" fill="#5a6476" />
+    <text x={-120} y={34} fontFamily={HEAD} fontSize={30} fill="#ffffff">F-104</text>
+    <path d="M-150 0 L-140 -50 L60 -50 L80 0 Z" fill="#8f99ab" stroke={OUT} strokeWidth={4} />
+    <rect x={-80} y={-110} width={110} height={60} fill="#a3acbd" stroke={OUT} strokeWidth={4} />
+    <rect x={-70} y={-100} width={90} height={14} fill="#2c3242" />
+    {/* radar SPY octogonal */}
+    <path d="M-40 -110 L-30 -150 L10 -150 L20 -110 Z" fill="#b8c0cf" stroke={OUT} strokeWidth={4} />
+    <path d="M-10 -150 L-10 -200 M-26 -186 L6 -186" stroke={OUT} strokeWidth={4} />
+    <rect x={-14} y={-214} width={8} height={16} fill="#e3122b" opacity={0.5 + 0.5 * Math.sin(T * 0.5)} />
+    {/* cañón de proa */}
+    <rect x={120} y={-22} width={50} height={22} rx={8} fill="#8f99ab" stroke={OUT} strokeWidth={4} />
+    <path d="M160 -14 L210 -26" stroke={OUT} strokeWidth={6} strokeLinecap="round" />
+    {/* hangar y cubierta de vuelo */}
+    <rect x={-210} y={-34} width={60} height={34} fill="#a3acbd" stroke={OUT} strokeWidth={4} />
+    <g transform="translate(-196 -96)"><SpainFlag x={0} y={0} w={60} h={40} /></g>
+    <path d="M-200 -56 L-200 -96" stroke={OUT} strokeWidth={4} />
+    {/* estela */}
+    <path d={`M-220 30 Q -280 20 -340 34 Q -300 46 -230 44`} fill="#ffffff" opacity={0.5} />
+  </g>
+);
+export const FragataScene: React.FC<P> = ({ f, T, seg }) => {
+  const frT = wordAt(seg, 'fragata'), saT = wordAt(seg, 'santa'), abT = wordAt(seg, 'aborda'), maT = wordAt(seg, 'mar'), peT = wordAt(seg, 'petrolero');
+  const siT = wordAt(seg, 'sin'), flT = wordAt(seg, 'flota'), ruT = wordAt(seg, 'rusa'), snT = wordAt(seg, 'sancionado'), unT = wordAt(seg, 'union');
+  const prT = wordAt(seg, 'primer'), atT = wordAt(seg, 'atalanta');
+  const heliX = lerp(f, [abT - 10, abT + 10], [-200, 640]);
+  const rope = lerp(f, [abT + 10, abT + 24], [0, 1]);
+  const boats = lerp(f, [abT, abT + 30], [0, 1]);
+  const ghost = 0.6 + 0.25 * Math.sin(T * 0.15);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="fr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4b46a" /><stop offset="0.6" stopColor="#f7d9a0" /><stop offset="1" stopColor="#bfe0ee" /></linearGradient>
+        <linearGradient id="fr-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1f6c96" /><stop offset="1" stopColor="#0a2a44" /></linearGradient>
+        <radialGradient id="fr-sun"><stop offset="0" stopColor="#fff3c8" /><stop offset="1" stopColor="#ffb85a" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="#05080f" />
+      <rect y={460} width={1080} height={260} fill="url(#fr-sky)" />
+      <circle cx={180} cy={600} r={120} fill="url(#fr-sun)" />
+      <circle cx={180} cy={600} r={44} fill="#fff3c8" />
+      <rect y={700} width={1080} height={280} fill="url(#fr-sea)" />
+      {Array.from({ length: 8 }).map((_, i) => {
+        const y = 720 + i * 34;
+        let d = `M-20 ${y}`;
+        for (let x = -20; x <= 1100; x += 40) d += ` L${x} ${y + Math.sin(x * 0.015 + T * 0.08 + i) * 4}`;
+        return <path key={i} d={d} fill="none" stroke="#bfe6ff" strokeOpacity={0.18} strokeWidth={2} />;
+      })}
+      {/* petrolero fantasma, sin bandera */}
+      <g opacity={pop(f, peT - 4, 12)}>
+        <g opacity={ghost + 0.2}><Tanker x={690} y={760 + Math.sin(T * 0.08) * 3} s={0.95} burn={0} T={T} flip /></g>
+        <path d="M800 700 L800 640" stroke={OUT} strokeWidth={4} opacity={pop(f, siT, 10)} />
+        <g opacity={pop(f, siT, 10)}>
+          <rect x={804} y={640} width={60} height={40} fill="none" stroke="#ffffff" strokeWidth={4} strokeDasharray="8 6" />
+          <text x={834} y={671} textAnchor="middle" fontFamily={HEAD} fontSize={30} fill="#ffffff">?</text>
+        </g>
+        <text x={640} y={790} textAnchor="middle" fontFamily={HEAD} fontSize={24} fill="#ffffff" opacity={0.85}>SOUFIA 1</text>
+      </g>
+      {/* fragata Santa María */}
+      <Frigate x={lerp(f, [frT - 10, frT + 14], [-300, 230])} y={890} s={0.95} T={T} />
+      {/* lanchas de abordaje */}
+      {[0, 1].map((i) => <FastBoat key={i} x={lerp(boats, [0, 1], [260, 560 + i * 120])} y={900 + i * 26} s={0.8 * Math.min(1, boats * 4)} T={T} />)}
+      {/* helicóptero con cuerda */}
+      <g opacity={f >= abT - 10 ? 1 : 0}>
+        <g transform={`translate(${heliX} 600)`}>
+          <g transform="translate(0 0)">
+            <path d="M-60 -12 Q -60 -40 -20 -40 L30 -40 Q 60 -36 62 -10 Q 60 14 30 16 L-40 16 Q -60 14 -60 -12 Z" fill="#7a8496" stroke={OUT} strokeWidth={5} />
+            <path d="M-60 -10 L-150 -20 L-150 -6 L-60 6 Z" fill="#7a8496" stroke={OUT} strokeWidth={5} />
+            <path d="M-150 -32 L-138 -32 L-130 4 L-142 4 Z" fill="#5a6476" stroke={OUT} strokeWidth={4} />
+            <path d="M10 -36 Q 34 -34 48 -14 L20 -14 Z" fill="#7fd6ff" stroke={OUT} strokeWidth={4} />
+            <path d="M-40 26 L40 26 M-30 16 L-30 26 M24 16 L24 26" stroke={OUT} strokeWidth={5} />
+            <rect x={-4} y={-52} width={8} height={12} fill={OUT} />
+            <ellipse cx={0} cy={-54} rx={110 * Math.abs(Math.cos(T * 0.9))} ry={6} fill="#c9ced8" stroke={OUT} strokeWidth={3} />
+          </g>
+          <path d={`M0 26 L0 ${26 + rope * 110}`} stroke="#2a2a2a" strokeWidth={4} />
+          {rope > 0.3 && <g transform={`translate(0 ${26 + rope * 100})`}>
+            <circle cx={0} cy={-18} r={10} fill="#3a4a3a" stroke={OUT} strokeWidth={3} />
+            <rect x={-10} y={-8} width={20} height={26} rx={5} fill="#3a4a3a" stroke={OUT} strokeWidth={3} />
+          </g>}
+        </g>
+      </g>
+      {/* rótulos */}
+      <Pill x={300} y={945} text="FRAGATA SANTA MARÍA" s={pop(f, saT, 10) * 0.55 * (1 - lerp(f, [maT, maT + 6], [0, 1]))} bg="#c60b1e" />
+      <Pill x={300} y={945} text="MAR ARÁBIGO" s={pop(f, maT, 10) * 0.55} bg="#1f4fa0" />
+      <Pill x={830} y={610} text="SIN BANDERA" s={pop(f, siT, 10) * 0.55 * (1 - lerp(f, [flT - 4, flT], [0, 1]))} bg="#2a3248" />
+      <Pill x={800} y={500} text="FLOTA FANTASMA RUSA" s={pop(f, flT, 10) * 0.55 * (1 - lerp(f, [prT - 6, prT], [0, 1]))} bg="#3a2a5a" />
+      <g opacity={pop(f, snT, 10) * (1 - lerp(f, [prT - 6, prT], [0, 1]))}>
+        <g transform="translate(400 540)"><EUFlag x={-50} y={-32} w={100} h={64} /></g>
+        <text x={400} y={610} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill={OUT}>SANCIONADO</text>
+      </g>
+      <Stamp x={700} y={560} text="1.er ABORDAJE" s={pop(f, prT, 9)} color="#c60b1e" rot={-6} size={52} />
+      <Pill x={700} y={660} text="OPERACIÓN ATALANTA" s={pop(f, atT, 10) * 0.6} bg="#003399" />
+    </svg>
+  );
+};
+
+/* ===================== 03-12: EMPLEO DE NOVIEMBRE: -11.000 AFILIADOS, BAJA EL PARO ===================== */
+export const EmpleoNovScene: React.FC<P> = ({ f, T, seg }) => {
+  const emT = wordAt(seg, 'empleo'), nvT = wordAt(seg, 'noviembre'), onT = wordAt(seg, 'once'), afT = wordAt(seg, 'afiliados'), hoT = wordAt(seg, 'hosteleria');
+  const ciT = wordAt(seg, 'ciento'), puT = wordAt(seg, 'puestos'), peT = wordAt(seg, 'pero'), paT = wordAt(seg, 'paro'), baT = wordAt(seg, 'baja');
+  const cuT = wordAt(seg, 'cuatro'), sgT = wordAt(seg, 'sigueme');
+  const ph1 = lerp(f, [peT - 8, peT], [1, 0], null);
+  const ph2 = lerp(f, [peT - 6, peT + 2], [0, 1], null);
+  const afil = lerp(f, [onT - 2, onT + 18], [0, 11036]);
+  const hos = lerp(f, [ciT - 2, puT + 10], [0, 126000]);
+  const paro = lerp(f, [cuT - 2, cuT + 18], [0, 4234]);
+  const stack = lerp(f, [hoT, puT + 10], [0, 1]);
+  const line = lerp(f, [baT - 4, cuT + 16], [0, 1], null);
+  const pts = Array.from({ length: 16 }).map((_, i) => [160 + i * 50, 640 + (i < 11 ? -i * 6 + Math.sin(i * 1.3) * 10 : -60 + (i - 10) * 34)]);
+  const shown = pts.slice(0, Math.max(2, Math.ceil(line * pts.length)));
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <defs>
+        <linearGradient id="en-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2a4a" /><stop offset="1" stopColor="#1a1424" /></linearGradient>
+        <linearGradient id="en-mkt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0a1f2a" /><stop offset="1" stopColor="#030a10" /></linearGradient>
+        <linearGradient id="en-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2fe08a" stopOpacity="0.35" /><stop offset="1" stopColor="#2fe08a" stopOpacity="0" /></linearGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="#05080f" />
+      {/* ===== fase 1: la terraza recoge ===== */}
+      <g opacity={ph1}>
+        <rect y={460} width={1080} height={520} fill="url(#en-bg)" />
+        {/* fachada del bar */}
+        <g transform="translate(0 120) scale(1 0.86)">
+        <rect x={120} y={560} width={840} height={300} fill="#c98a4a" stroke={OUT} strokeWidth={6} />
+        <rect x={120} y={540} width={840} height={60} fill="#2a1a10" stroke={OUT} strokeWidth={5} />
+        <text x={540} y={584} textAnchor="middle" fontFamily={HEAD} fontSize={40} fill="#ffd23f" letterSpacing={6}>BAR · RESTAURANTE</text>
+        {/* toldo a rayas */}
+        <path d="M120 600 L960 600 L940 660 L140 660 Z" fill="#e3122b" stroke={OUT} strokeWidth={5} />
+        {Array.from({ length: 10 }).map((_, i) => <path key={i} d={`M${150 + i * 84} 600 L${170 + i * 84} 600 L${174 + i * 82} 660 L${154 + i * 82} 660 Z`} fill="#ffffff" />)}
+        <rect x={200} y={690} width={200} height={170} fill="#3a2a1a" stroke={OUT} strokeWidth={5} />
+        <rect x={680} y={690} width={200} height={170} fill="#3a2a1a" stroke={OUT} strokeWidth={5} />
+        <rect x={470} y={700} width={140} height={160} fill="#5a3a22" stroke={OUT} strokeWidth={5} />
+        <g opacity={pop(f, hoT, 10)}>
+          <rect x={690} y={710} width={180} height={60} rx={6} fill="#fffbe8" stroke={OUT} strokeWidth={4} transform="rotate(-4 780 740)" />
+          <text x={780} y={752} textAnchor="middle" fontFamily={HEAD} fontSize={36} fill="#c4001f" transform="rotate(-4 780 740)">CERRADO</text>
+        </g>
+        </g>
+        {/* sillas que se apilan */}
+        {Array.from({ length: 5 }).map((_, i) => {
+          const p = lerp(stack, [i / 5, (i + 1) / 5], [0, 1]);
+          const x = lerp(p, [0, 1], [160 + i * 170, 430]);
+          const y = lerp(p, [0, 1], [930, 930 - i * 22]);
+          return (
+            <g key={i} transform={`translate(${x} ${y})`}>
+              <path d="M-30 0 L-30 -50 L30 -50 L30 0 M-30 -50 L-30 -90 M30 -50 L30 -26" stroke="#9aa3b4" strokeWidth={7} fill="none" strokeLinecap="round" />
+              <rect x={-34} y={-56} width={68} height={12} rx={4} fill="#c9ced8" stroke={OUT} strokeWidth={3} />
+            </g>
+          );
+        })}
+        <Card x={300} y={520} w={380} h={120} s={pop(f, onT - 4, 11) * 0.85} bg="#0a0d16">
+          <text x={0} y={-14} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffb08a">AFILIADOS</text>
+          <text x={0} y={44} textAnchor="middle" fontFamily={HEAD} fontSize={56} fill="#ff5a5a">{`−${fmtCount(afil)}`}</text>
+        </Card>
+        <Card x={790} y={520} w={380} h={120} s={pop(f, ciT - 4, 11) * 0.85} bg="#0a0d16">
+          <text x={0} y={-14} textAnchor="middle" fontFamily={HEAD} fontSize={26} fill="#ffb08a">HOSTELERÍA</text>
+          <text x={0} y={44} textAnchor="middle" fontFamily={HEAD} fontSize={56} fill="#ff5a5a">{`−${fmtCount(hos)}`}</text>
+        </Card>
+        <Pill x={540} y={490} text="NOVIEMBRE" s={pop(f, nvT, 10) * 0.55 * (1 - lerp(f, [onT - 6, onT - 2], [0, 1]))} bg="#2a3248" />
+      </g>
+      {/* ===== fase 2: pero el paro baja ===== */}
+      <g opacity={ph2}>
+        <rect y={460} width={1080} height={520} fill="url(#en-mkt)" />
+        {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M120 ${560 + i * 60} L960 ${560 + i * 60}`} stroke="#6affb0" strokeOpacity={0.08} strokeWidth={2} />)}
+        <path d={`M${shown.map((p) => p.join(' ')).join(' L')} L${shown[shown.length - 1][0]} 940 L160 940 Z`} fill="url(#en-area)" />
+        <path d={`M${shown.map((p) => p.join(' ')).join(' L')}`} fill="none" stroke="#2fe08a" strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
+        {(() => { const p = shown[shown.length - 1]; return <circle cx={p[0]} cy={p[1]} r={14 + 4 * Math.sin(T * 0.4)} fill="#d8ffe8" stroke={OUT} strokeWidth={4} />; })()}
+        <g transform={`translate(540 560) scale(${pop(f, paT - 2, 10)})`}>
+          <rect x={-300} y={-62} width={600} height={124} rx={28} fill="#0a1f16" stroke="#2fe08a" strokeWidth={6} />
+          <text x={-150} y={20} textAnchor="middle" fontFamily={HEAD} fontSize={56} fill="#2fe08a">PARO</text>
+          <path d="M-10 -40 L-10 40" stroke="#1f4a36" strokeWidth={4} />
+          <path d="M24 -16 L48 18 L72 -16 Z" fill="#2fe08a" />
+          <text x={180} y={22} textAnchor="middle" fontFamily={HEAD} fontSize={56} fill="#ffffff">{`−${fmtCount(paro)}`}</text>
+        </g>
+        <g transform="translate(940 860)" opacity={pop(f, paT + 6, 10)}><SpainFlag x={-50} y={-32} w={100} h={64} /></g>
+        <Pill x={540} y={900} text="SÍGUEME PARA MÁS" s={pop(f, sgT, 9) * 0.8} bg="#ff2d55" size={48} />
+      </g>
+    </svg>
+  );
+};

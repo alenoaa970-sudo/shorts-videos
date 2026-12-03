@@ -1,7 +1,7 @@
 import React from 'react';
 
 export type Expression = 'happy' | 'wink' | 'serious' | 'shock' | 'dizzy' | 'hearts' | 'stars';
-export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit' | 'orator' | 'oilman' | 'packer' | 'lineman' | 'architect';
+export type Costume = 'anchor' | 'boxing' | 'vest' | 'raincoat' | 'baby' | 'helmet' | 'diplomat' | 'astronaut' | 'business' | 'firefighter' | 'judge' | 'deputy' | 'conductor' | 'officer' | 'riot' | 'navy' | 'rescuer' | 'eco' | 'maritime' | 'parent' | 'pilot' | 'ume' | 'postman' | 'voter' | 'captain' | 'nuclear' | 'pundit' | 'orator' | 'oilman' | 'packer' | 'lineman' | 'architect' | 'waiter';
 export type ArmPose = 'thumb' | 'down' | 'hold' | 'punch';
 
 export type RobotProps = {
@@ -13,7 +13,7 @@ export type RobotProps = {
   armLift?: number; // 0..1 extra lift for punch/thumb
   timer: string;
   blink: number; // 0..1 (1 = closed)
-  item?: 'none' | 'umbrella' | 'bottle' | 'flags' | 'glove' | 'briefcase' | 'gavel';
+  item?: 'none' | 'umbrella' | 'bottle' | 'flags' | 'glove' | 'briefcase' | 'gavel' | 'tray';
   umbrellaFly?: number; // 0..1
   umbrellaFlip?: number; // 0..1
   partyHat?: number; // 0..1
@@ -251,6 +251,7 @@ const Arm: React.FC<{ pose: ArmPose; lift: number; t: number; item: RobotProps['
         {item === 'bottle' && <Bottle />}
         {item === 'briefcase' && <Briefcase />}
         {item === 'gavel' && <Gavel t={t} />}
+        {item === 'tray' && <Tray t={t} />}
         {item === 'glove' || pose === 'punch' ? (
           <BoxGlove cx={922} cy={585} s={1.15} />
         ) : (
@@ -309,6 +310,24 @@ const Umbrella: React.FC<{ fly: number; flip: number; t: number }> = ({ fly, fli
     </g>
   );
 };
+
+const Tray: React.FC<{ t: number }> = ({ t }) => (
+  <g transform={`rotate(${Math.sin(t * 0.15) * 3} 922 560)`}>
+    {/* bandeja de camarero con café y caña */}
+    <ellipse cx={922} cy={520} rx={150} ry={30} fill="#9aa3b4" stroke={OUT} strokeWidth={7} />
+    <ellipse cx={922} cy={512} rx={140} ry={24} fill="#dfe4ee" />
+    <ellipse cx={890} cy={506} rx={70} ry={10} fill="#ffffff" opacity={0.5} />
+    {/* taza de café */}
+    <path d="M840 510 L840 450 L900 450 L900 510 Q 870 522 840 510 Z" fill="#ffffff" stroke={OUT} strokeWidth={6} />
+    <path d="M900 464 Q 926 466 922 486 Q 918 500 900 498" fill="none" stroke={OUT} strokeWidth={6} />
+    <ellipse cx={870} cy={452} rx={30} ry={8} fill="#6b3f1e" stroke={OUT} strokeWidth={4} />
+    {[0, 1].map((i) => <path key={i} d={`M${860 + i * 20} 436 Q ${852 + i * 20 + Math.sin(t * 0.2 + i) * 6} 414 ${862 + i * 20} 396`} fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" opacity={0.7} />)}
+    {/* caña de cerveza */}
+    <path d="M950 512 L942 400 L1012 400 L1004 512 Z" fill="#ffc43a" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M942 400 Q 950 380 966 392 Q 980 376 996 390 Q 1012 384 1012 400 Z" fill="#fffbe8" stroke={OUT} strokeWidth={5} />
+    {[0, 1, 2].map((i) => <circle key={i} cx={960 + i * 16} cy={490 - ((t * 1.5 + i * 25) % 80)} r={3} fill="#fff3c0" />)}
+  </g>
+);
 
 const Briefcase: React.FC = () => (
   <g transform="translate(0 -40)">
@@ -1037,6 +1056,31 @@ export const Robot: React.FC<RobotProps> = (p) => {
           </g>
         </g>
       )}
+      {costume === 'waiter' && (
+        <g clipPath="url(#rb-torsoClip)">
+          {/* camarero: camisa blanca, chaleco negro con botones dorados, pajarita, delantal largo y paño */}
+          <path d="M220 700 L860 700 L860 1200 L220 1200 Z" fill="#f6f7fb" stroke={OUT} strokeWidth={7} />
+          <path d="M488 696 L540 770 L592 696" fill="#ffffff" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M270 700 L470 700 L540 800 L540 1200 L270 1200 Z M810 700 L610 700 L540 800 L540 1200 L810 1200 Z" fill="#1c1f28" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M470 700 L540 800 L610 700" fill="none" stroke="#3a3f4c" strokeWidth={6} />
+          {[860, 930, 1000].map((y) => <circle key={y} cx={540} cy={y} r={11} fill="#ffd23f" stroke={OUT} strokeWidth={4} />)}
+          {/* pajarita */}
+          <path d="M540 735 L478 708 L478 762 Z M540 735 L602 708 L602 762 Z" fill="#c4001f" stroke={OUT} strokeWidth={5} strokeLinejoin="round" />
+          <rect x={526} y={720} width={28} height={30} rx={8} fill="#e3122b" stroke={OUT} strokeWidth={4} />
+          {/* bolsillo con libreta y boli */}
+          <rect x={640} y={860} width={110} height={70} rx={8} fill="#2a2e3a" stroke={OUT} strokeWidth={4} />
+          <rect x={656} y={812} width={60} height={60} fill="#fffbe8" stroke={OUT} strokeWidth={4} />
+          <path d="M664 830 L708 830 M664 846 L700 846" stroke="#7a86a3" strokeWidth={3} />
+          <rect x={726} y={800} width={10} height={70} fill="#1f6fe0" stroke={OUT} strokeWidth={3} />
+          {/* delantal blanco largo */}
+          <path d="M250 1080 L830 1080 L860 1200 L220 1200 Z" fill="#ffffff" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+          <rect x={220} y={1066} width={640} height={26} fill="#e9ecf2" stroke={OUT} strokeWidth={5} />
+          <text x={540} y={1160} textAnchor="middle" fontFamily="'Anton', Impact, sans-serif" fontSize={56} fill="#1c1f28" letterSpacing={4}>BAR</text>
+          {/* paño de cocina colgando */}
+          <path d="M300 1090 L360 1090 L370 1200 L296 1200 Z" fill="#f4f6fa" stroke={OUT} strokeWidth={4} />
+          {[1120, 1150, 1180].map((y) => <path key={y} d={`M298 ${y} L366 ${y}`} stroke="#e3122b" strokeWidth={5} />)}
+        </g>
+      )}
       {costume === 'postman' && (
         <g clipPath="url(#rb-torsoClip)">
           {/* polo amarillo de cartero con franjas azules */}
@@ -1446,6 +1490,18 @@ export const Robot: React.FC<RobotProps> = (p) => {
             <path d="M-10 -80 L0 -108 L10 -80 Z" fill="#f2d2a0" stroke={OUT} strokeWidth={4} />
             <rect x={-10} y={60} width={20} height={20} fill="#ff8fa0" stroke={OUT} strokeWidth={4} />
           </g>
+        </g>
+      )}
+      {costume === 'waiter' && (
+        <g>
+          {/* lápiz detrás de la "oreja" y gorrito de barista */}
+          <g transform="translate(820 300) rotate(-60)">
+            <rect x={-10} y={-90} width={20} height={170} fill="#ffcf2e" stroke={OUT} strokeWidth={4} />
+            <path d="M-10 -90 L0 -118 L10 -90 Z" fill="#f2d2a0" stroke={OUT} strokeWidth={4} />
+            <rect x={-10} y={60} width={20} height={20} fill="#ff8fa0" stroke={OUT} strokeWidth={4} />
+          </g>
+          <path d="M400 150 Q 540 110 680 150 L660 220 Q 540 196 420 220 Z" fill="#1c1f28" stroke={OUT} strokeWidth={7} />
+          <path d="M410 200 Q 540 178 670 200" stroke="#c4001f" strokeWidth={10} fill="none" />
         </g>
       )}
       {costume === 'postman' && (

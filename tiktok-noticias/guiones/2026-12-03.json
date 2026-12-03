@@ -1,0 +1,12 @@
+{
+ "fecha": "2026-12-03",
+ "tipo": "diario",
+ "segments": [
+  {"key": "intro", "text": "¡Las noticias más importantes de las últimas veinticuatro horas, en un minuto! ¡Vamos!", "title": "", "costume": "anchor", "serious": false, "sfx": [["minuto", "ding", 0.35]]},
+  {"key": "embajadakiev", "text": "Nueva ola de ataques rusos sobre Ucrania: al menos veinticuatro muertos y más de noventa heridos. En Járkov, el ataque alcanza la estación central de autobuses. Y en Kiev, un dron cae frente a la embajada alemana.", "title": "OLA DE ATAQUES: 24 MUERTOS", "costume": "helmet", "serious": true, "sfx": [["ataques", "impact", 0.2]]},
+  {"key": "buffett", "text": "Muere Warren Buffett, el inversor más famoso del mundo, a los noventa y seis años. Tomó el control de Berkshire Hathaway en mil novecientos sesenta y cinco y la convirtió en un gigante.", "title": "MUERE WARREN BUFFETT", "costume": "business", "serious": true, "sfx": [["muere", "impact", 0.15]]},
+  {"key": "santboi", "text": "Cuatro muertos y más de diez heridos en el incendio de una vivienda en Sant Boi de Llobregat, en Barcelona. El fuego empezó de madrugada en una planta baja. Un herido está grave.", "title": "INCENDIO MORTAL EN SANT BOI", "costume": "firefighter", "serious": true, "sfx": [["incendio", "impact", 0.2]]},
+  {"key": "fragata", "text": "Una fragata española, la Santa María, aborda en el mar Arábigo un petrolero sin bandera de la flota fantasma rusa, sancionado por la Unión Europea. Es el primer abordaje de la operación europea Atalanta.", "title": "ESPAÑA ABORDA UN PETROLERO", "costume": "navy", "serious": false, "sfx": [["aborda", "whoosh", 0.3], ["primer", "ding", 0.3]]},
+  {"key": "empleonov", "text": "Y el empleo: noviembre deja once mil afiliados menos, por la hostelería, que pierde ciento veintiséis mil puestos. Pero el paro baja en cuatro mil doscientas personas. ¡Sígueme para más!", "title": "NOVIEMBRE: MENOS PARO", "costume": "waiter", "serious": false, "sfx": [["once", "whoosh", 0.3], ["baja", "ding", 0.3]]}
+ ]
+}
