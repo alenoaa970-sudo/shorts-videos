@@ -18,3 +18,4 @@ Antes de elegir una historia nueva, comprobar aquí que no se ha hecho ya. Añad
 | 012 | (no publicado) | El Ejército Fantasma: tanques de goma (1944–1945) — primer vídeo 3D | El EJÉRCITO de GOMA que engañó a los nazis 🪖 | ERROR: límite de Metricool alcanzado |
 | 013 | 17/11/2026 17:20 | La Batalla de Los Ángeles: 1.400 cañonazos contra nada (1942) — guerra/misterio | Dispararon 1.400 cañonazos… contra NADA 💥 | Publicado (API) https://youtube.com/shorts/HWjnXE5ulng |
 | 014 | 18/11/2026 19:15 | Wojtek, el oso soldado polaco (1942–1963) — guerra/humor | Este OSO fue SOLDADO en la Segunda Guerra Mundial 🐻 | Publicado (API) https://youtube.com/shorts/6Pm7Vx184IA |
+| — | 27/12/2026 22:10 | El dragaminas Abraham Crijnssen se disfraza de isla (Java, 1942) — guerra/humor | Este barco de guerra se disfrazó de ISLA 🌴 | Publicado (Metricool) https://youtube.com/shorts/lohx6Tjtq-o |
